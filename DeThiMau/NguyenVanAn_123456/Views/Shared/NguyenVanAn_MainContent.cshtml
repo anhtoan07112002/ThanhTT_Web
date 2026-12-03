@@ -1,0 +1,33 @@
+@model IEnumerable<HangHoa>
+@* Phần main content: danh sách hàng hóa (dùng cho trang chủ và kết quả lọc AJAX) *@
+<div class="content_top">
+    <div class="heading">
+        <h3>@ViewBag.TieuDe</h3>
+    </div>
+    <div class="see">
+        <p><a asp-controller="HangHoa" asp-action="Create">+ Thêm hàng hóa mới</a></p>
+    </div>
+    <div class="clear"></div>
+</div>
+@if (!Model.Any())
+{
+    <p class="thong-bao">Chưa có hàng hóa nào.</p>
+}
+<div class="section group">
+    @foreach (var h in Model)
+    {
+        <div class="grid_1_of_4 images_1_of_4">
+            <a href="#"><img src="~/images/@h.Anh" alt="@h.TenHang" /></a>
+            <h2>@h.TenHang</h2>
+            <div class="price-details">
+                <div class="price-number">
+                    <p><span class="rupees">@(h.Gia.HasValue ? "$" + h.Gia.Value.ToString("N0") : "Liên hệ")</span></p>
+                </div>
+                <div class="add-cart">
+                    <h4><a href="#">Add to Cart</a></h4>
+                </div>
+                <div class="clear"></div>
+            </div>
+        </div>
+    }
+</div>

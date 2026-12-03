@@ -1,0 +1,11 @@
+/* Bổ sung nhỏ cho form thêm hàng hóa và thông báo */
+.images_1_of_4 img { height: 160px; object-fit: contain; }
+.thong-bao { padding: 10px 0; color: #555; }
+.thanh-cong { color: #2e7d32; font-weight: bold; }
+.form-hang-hoa { max-width: 520px; padding: 10px 0 30px; }
+.form-hang-hoa .dong { margin-bottom: 14px; }
+.form-hang-hoa label { display: block; margin-bottom: 4px; font-weight: bold; color: #333; }
+.form-hang-hoa input, .form-hang-hoa select { width: 100%; padding: 7px; border: 1px solid #ccc; box-sizing: border-box; }
+.form-hang-hoa button { background: #e45a5a; color: #fff; border: 0; padding: 8px 20px; cursor: pointer; margin-right: 12px; }
+.loi, .field-validation-error, .validation-summary-errors { color: #d32f2f; font-size: 0.9em; }
+.input-validation-error { border-color: #d32f2f !important; }

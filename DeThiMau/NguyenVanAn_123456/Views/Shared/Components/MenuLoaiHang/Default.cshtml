@@ -1,0 +1,10 @@
+@model IEnumerable<LoaiHang>
+<ul>
+    @* Câu 2.2: menu Home được thay bằng họ tên sinh viên *@
+    <li class="active"><a asp-controller="Home" asp-action="Index">@ThongTinSinhVien.HoTen</a></li>
+    @foreach (var loai in Model)
+    {
+        <li><a asp-controller="Home" asp-action="LocTheoLoai" asp-route-id="@loai.MaLoai" data-maloai="@loai.MaLoai">@loai.TenLoai</a></li>
+    }
+    <div class="clear"></div>
+</ul>

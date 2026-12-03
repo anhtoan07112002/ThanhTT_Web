@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>@(ViewData["Title"] ?? ThongTinSinhVien.HoTen) - Home Shoppe</title>
+    <link href="~/css/style.css" rel="stylesheet" type="text/css" media="all" asp-append-version="true" />
+    <link href="~/css/nguyenvanan.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+</head>
+<body>
+    <div class="wrap">
+        <partial name="NguyenVanAn_Header" />
+        <div class="main">
+            <div class="content" id="main-content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <partial name="NguyenVanAn_Footer" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        // Câu 4: bấm vào loại hàng trên thanh điều hướng -> nạp danh sách bằng AJAX vào main content
+        $(document).on('click', '.menu a[data-maloai]', function (e) {
+            var $a = $(this);
+            e.preventDefault();
+            $.ajax({
+                url: '@Url.Action("LocTheoLoai", "Home")/' + $a.data('maloai'),
+                type: 'GET',
+                success: function (html) {
+                    $('#main-content').html(html);
+                    $('.menu li').removeClass('active');
+                    $a.closest('li').addClass('active');
+                },
+                error: function () { alert('Không tải được danh sách hàng hóa.'); }
+            });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

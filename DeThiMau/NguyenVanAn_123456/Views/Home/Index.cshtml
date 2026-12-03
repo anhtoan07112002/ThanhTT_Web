@@ -1,0 +1,9 @@
+@model IEnumerable<HangHoa>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+@if (TempData["ThongBao"] is string tb)
+{
+    <p class="thong-bao thanh-cong">@tb</p>
+}
+<partial name="NguyenVanAn_MainContent" model="Model" />
