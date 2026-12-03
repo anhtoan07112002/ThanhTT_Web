@@ -1,0 +1,39 @@
+
+Session altered.
+
+
+Tablespace created.
+
+
+Tablespace created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+USERNAME
+--------------------------------------------------------------------------------
+DEFAULT_TABLESPACE	       TEMPORARY_TABLESPACE
+------------------------------ ------------------------------
+ACCOUNT_STATUS
+--------------------------------
+THUVIEN
+TS_THUVIEN		       TS_THUVIEN_TEMP
+OPEN
+
+
+
+TABLESPACE_NAME
+------------------------------
+FILE_NAME
+--------------------------------------------------------------------------------
+	MB AUT
+---------- ---
+TS_THUVIEN
+/opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+       100 YES
+
+

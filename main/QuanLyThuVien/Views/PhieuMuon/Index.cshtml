@@ -1,0 +1,65 @@
+@model PagedList<PhieuMuon>
+@{
+    ViewData["Title"] = L["Lịch sử mượn"].Value;
+    var tt = ViewBag.TrangThai as TrangThaiPhieu?;
+}
+
+<h3 class="fw-bold mb-3"><i class="fas fa-clock-rotate-left text-primary me-1"></i> @L["Lịch sử mượn"]</h3>
+
+<ul class="nav nav-pills mb-3 flex-wrap">
+    <li class="nav-item"><a class="nav-link @(tt == null ? "active" : "")" asp-action="Index">@L["Tất cả"]</a></li>
+    @foreach (TrangThaiPhieu t in Enum.GetValues(typeof(TrangThaiPhieu)))
+    {
+        <li class="nav-item"><a class="nav-link @(tt == t ? "active" : "")" asp-action="Index" asp-route-trangThai="@t">@L[t.TenHienThi()]</a></li>
+    }
+</ul>
+
+@if (!Model.Items.Any())
+{
+    <div class="alert alert-info">@L["Chưa có phiếu mượn nào."]</div>
+}
+else
+{
+    <div class="card border-0 shadow-sm mb-3">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>@L["Mã phiếu"]</th>
+                        <th>@L["Ngày đăng ký"]</th>
+                        <th>@L["Sách"]</th>
+                        <th>@L["Hạn trả"]</th>
+                        <th>@L["Trạng thái"]</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@p.MaPhieu</td>
+                            <td>@p.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="small">@string.Join(", ", p.ChiTietPhieuMuons.Select(c => c.Sach!.TenSach + (c.SoLuong > 1 ? $" (x{c.SoLuong})" : "")))</td>
+                            <td>@(p.HanTra?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td><partial name="_TrangThaiPhieu" model="p" /></td>
+                            <td><a asp-action="ChiTiet" asp-route-id="@p.PhieuMuonId" class="btn btn-sm btn-outline-primary">@L["Chi tiết"]</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @* Phân trang thường (không AJAX): dùng link GET *@
+    @if (Model.TotalPages > 1)
+    {
+        <nav><ul class="pagination pagination-sm justify-content-center">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.Page ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-trangThai="@tt">@i</a>
+                </li>
+            }
+        </ul></nav>
+    }
+}

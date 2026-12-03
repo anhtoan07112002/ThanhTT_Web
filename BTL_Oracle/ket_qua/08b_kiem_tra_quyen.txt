@@ -1,0 +1,122 @@
+===== Đăng nhập bằng DG_AN
+SQL> SELECT ROLE FROM SESSION_ROLES
+
+ROLE
+------------
+R_DOCGIA
+
+1 row selected.
+
+SQL> SELECT MA_SACH, TEN_SACH FROM THUVIEN.SACH FETCH FIRST 3 ROWS ONLY
+
+MA_SACH    TEN_SACH
+---------- ----------------------------------------
+S0001      Tôi thấy hoa vàng trên cỏ xanh
+S0002      Mắt biếc
+S0003      Dế Mèn phiêu lưu ký
+
+3 rows selected.
+
+SQL> UPDATE THUVIEN.SACH SET GIA_BIA = 0 WHERE MA_SACH = 'S0001'
+UPDATE THUVIEN.SACH SET GIA_BIA = 0 WHERE MA_SACH = 'S0001'
+               *
+ERROR at line 1:
+ORA-41900: missing UPDATE privilege on "THUVIEN"."SACH"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+SQL> SELECT COUNT(*) FROM THUVIEN.NGUOI_DUNG
+SELECT COUNT(*) FROM THUVIEN.NGUOI_DUNG
+                             *
+ERROR at line 1:
+ORA-00942: table or view "THUVIEN"."NGUOI_DUNG" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+===== Đăng nhập bằng TT_LAN
+SQL> SELECT ROLE FROM SESSION_ROLES
+
+ROLE
+------------
+R_THUTHU
+R_DOCGIA
+
+2 rows selected.
+
+SQL> UPDATE THUVIEN.SACH SET SO_LUONG = SO_LUONG WHERE MA_SACH = 'S0001'
+
+1 row updated.
+
+
+Rollback complete.
+
+SQL> DELETE FROM THUVIEN.SACH WHERE MA_SACH = 'S0001'
+DELETE FROM THUVIEN.SACH WHERE MA_SACH = 'S0001'
+                    *
+ERROR at line 1:
+ORA-41900: missing DELETE privilege on "THUVIEN"."SACH"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+SQL> DELETE FROM THUVIEN.THE_LOAI WHERE MA_THE_LOAI = 10
+DELETE FROM THUVIEN.THE_LOAI WHERE MA_THE_LOAI = 10
+                    *
+ERROR at line 1:
+ORA-41900: missing DELETE privilege on "THUVIEN"."THE_LOAI"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+
+===== Đăng nhập bằng QL_HUNG
+SQL> SELECT ROLE FROM SESSION_ROLES
+
+ROLE
+------------
+R_QUANLY
+R_THUTHU
+R_DOCGIA
+
+3 rows selected.
+
+SQL> UPDATE THUVIEN.THE_LOAI SET MO_TA = MO_TA WHERE MA_THE_LOAI = 10
+
+1 row updated.
+
+
+Rollback complete.
+
+SQL> CREATE TABLE QL_HUNG.THU (ID NUMBER)
+CREATE TABLE QL_HUNG.THU (ID NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+Help: https://docs.oracle.com/error-help/db/ora-01031/
+
+
+
+===== Thử đăng nhập sai mật khẩu 5 lần với DG_AN (PROFILE PF_THUVIEN khóa tài khoản)
+Lần 1: ORA-01017: invalid credential or not authorized; logon denied
+Lần 2: ORA-01017: invalid credential or not authorized; logon denied
+Lần 3: ORA-01017: invalid credential or not authorized; logon denied
+Lần 4: ORA-01017: invalid credential or not authorized; logon denied
+Lần 5: ORA-01017: invalid credential or not authorized; logon denied
+Lần 6: ORA-28000: The account is locked; login denied.
+
+Session altered.
+
+SQL> SELECT USERNAME, ACCOUNT_STATUS, LOCK_DATE FROM DBA_USERS WHERE USERNAME = 'DG_AN'
+
+USERNAME   ACCOUNT_STATUS		    LOCK_DATE
+---------- -------------------------------- ---------
+DG_AN	   LOCKED(TIMED)		    02-DEC-26
+
+SQL> ALTER USER DG_AN ACCOUNT UNLOCK
+
+User altered.
+
+
+USERNAME   ACCOUNT_STATUS
+---------- --------------------------------
+DG_AN	   OPEN
+

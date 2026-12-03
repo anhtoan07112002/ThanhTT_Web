@@ -1,0 +1,38 @@
+@model DangNhapVM
+@{
+    ViewData["Title"] = L["Đăng nhập"].Value;
+}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <h3 class="fw-bold text-center mb-4"><i class="fas fa-right-to-bracket text-primary"></i> @L["Đăng nhập"]</h3>
+                <form asp-action="DangNhap" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div class="mb-3">
+                        <label asp-for="TenDangNhap" class="form-label"></label>
+                        <input asp-for="TenDangNhap" class="form-control" autofocus />
+                        <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="MatKhau" class="form-label"></label>
+                        <input asp-for="MatKhau" class="form-control" />
+                        <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="GhiNho" class="form-check-input" />
+                        <label asp-for="GhiNho" class="form-check-label"></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">@L["Đăng nhập"]</button>
+                </form>
+                <p class="text-center mt-3 mb-0 small">@L["Chưa có tài khoản?"] <a asp-action="DangKy">@L["Đăng ký độc giả"]</a></p>
+            </div>
+        </div>
+        <div class="alert alert-light border small mt-3">
+            <strong>@L["Tài khoản dùng thử"]:</strong><br />
+            admin / Admin@@123 &middot; thuthu / ThuThu@@123 &middot; docgia1 / DocGia@@123
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

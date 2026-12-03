@@ -1,0 +1,79 @@
+@model PhieuMuon
+@{ ViewData["Title"] = "Phiếu " + Model.MaPhieu; }
+<div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+    <h1 class="h3 mb-0">Phiếu mượn @Model.MaPhieu</h1>
+    <a asp-action="Index" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> Danh sách</a>
+</div>
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between"><span><i class="fas fa-file-lines me-1"></i> Thông tin phiếu</span><partial name="_TrangThaiPhieu" model="Model" /></div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4"><div class="small text-muted">Ngày đăng ký</div>@Model.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</div>
+                    <div class="col-md-4"><div class="small text-muted">Ngày mượn</div>@(Model.NgayMuon?.ToString("dd/MM/yyyy") ?? "-")</div>
+                    <div class="col-md-4"><div class="small text-muted">Hạn trả</div>@(Model.HanTra?.ToString("dd/MM/yyyy") ?? "-")</div>
+                    <div class="col-md-4"><div class="small text-muted">Ngày trả</div>@(Model.NgayTra?.ToString("dd/MM/yyyy") ?? "-")</div>
+                    <div class="col-md-4"><div class="small text-muted">Thủ thư xử lý</div>@(Model.ThuThu?.HoTen ?? "-")</div>
+                    <div class="col-md-4"><div class="small text-muted">Tiền phạt</div>@Model.TienPhat.ToString("N0") đ</div>
+                    <div class="col-12"><div class="small text-muted">Ghi chú</div>@(Model.GhiChu ?? "-")</div>
+                </div>
+                <table class="table table-bordered mb-0">
+                    <thead class="table-light"><tr><th>Mã sách</th><th>Tên sách</th><th>Tác giả</th><th class="text-center">Số lượng</th><th class="text-center">Tồn kho hiện tại</th></tr></thead>
+                    <tbody>
+                        @foreach (var c in Model.ChiTietPhieuMuons)
+                        {
+                            <tr>
+                                <td>@c.Sach!.MaSach</td>
+                                <td><a asp-controller="Sach" asp-action="Details" asp-route-id="@c.SachId">@c.Sach.TenSach</a></td>
+                                <td>@c.Sach.TacGia?.TenTacGia</td>
+                                <td class="text-center">@c.SoLuong</td>
+                                <td class="text-center">@c.Sach.SoLuongCon / @c.Sach.SoLuong</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-user me-1"></i> Độc giả</div>
+            <div class="card-body">
+                <div class="fw-semibold">@Model.DocGia?.HoTen</div>
+                <div class="small text-muted">@Model.DocGia?.TenDangNhap · @Model.DocGia?.Email</div>
+                <div class="small">@Model.DocGia?.DienThoai</div>
+            </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-header"><i class="fas fa-gears me-1"></i> Xử lý</div>
+            <div class="card-body">
+                @if (Model.TrangThai == TrangThaiPhieu.ChoDuyet)
+                {
+                    <form asp-action="Duyet" asp-route-id="@Model.PhieuMuonId" method="post" class="mb-3">
+                        <button type="submit" class="btn btn-success w-100"><i class="fas fa-check me-1"></i> Duyệt & giao sách</button>
+                    </form>
+                    <form asp-action="TuChoi" asp-route-id="@Model.PhieuMuonId" method="post">
+                        <textarea name="lyDo" class="form-control mb-2" rows="2" maxlength="200" placeholder="Lý do từ chối"></textarea>
+                        <button type="submit" class="btn btn-outline-danger w-100"><i class="fas fa-ban me-1"></i> Từ chối</button>
+                    </form>
+                }
+                else if (Model.TrangThai == TrangThaiPhieu.DangMuon)
+                {
+                    decimal phat = ViewBag.PhatDuKien ?? 0m;
+                    if (phat > 0)
+                    {
+                        <div class="alert alert-danger py-2">Quá hạn! Tiền phạt nếu trả hôm nay: <strong>@phat.ToString("N0") đ</strong></div>
+                    }
+                    <form asp-action="TraSach" asp-route-id="@Model.PhieuMuonId" method="post">
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-rotate-left me-1"></i> Ghi nhận trả sách</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Phiếu đã kết thúc, không còn thao tác.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

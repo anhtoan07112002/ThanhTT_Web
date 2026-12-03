@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = L["Nội quy thư viện"].Value;
+}
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <h3 class="fw-bold mb-3"><i class="fas fa-scale-balanced text-primary"></i> @L["Nội quy thư viện"]</h3>
+        <ol class="lh-lg">
+            <li>@L["Độc giả đăng ký tài khoản trực tuyến và giữ bí mật mật khẩu của mình."]</li>
+            <li>@L["Mỗi độc giả được giữ tối đa"] <strong>@QuyDinh.SoSachToiDa</strong> @L["cuốn cùng lúc (tính cả phiếu đang chờ duyệt)."]</li>
+            <li>@L["Mỗi đầu sách được mượn tối đa"] <strong>@QuyDinh.SoBanToiDaMoiDauSach</strong> @L["bản trong một phiếu."]</li>
+            <li>@L["Thời hạn mượn là"] <strong>@QuyDinh.SoNgayMuon</strong> @L["ngày kể từ khi thủ thư duyệt phiếu."]</li>
+            <li>@L["Trả sách trễ hạn bị phạt"] <strong>@QuyDinh.PhatMoiNgayMoiCuon.ToString("N0") đ</strong> @L["cho mỗi cuốn mỗi ngày."]</li>
+            <li>@L["Độc giả có phiếu quá hạn không được đăng ký mượn thêm cho tới khi trả sách."]</li>
+            <li>@L["Phiếu đang chờ duyệt có thể được độc giả tự hủy."]</li>
+        </ol>
+    </div>
+</div>

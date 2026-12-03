@@ -1,0 +1,62 @@
+@model PagedList<PhieuMuon>
+@{
+    ViewData["Title"] = "Phiếu mượn";
+    var tt = ViewBag.TrangThai as TrangThaiPhieu?;
+    bool quaHan = ViewBag.QuaHan;
+    var dem = (Dictionary<TrangThaiPhieu, int>)ViewBag.DemTheoTrangThai;
+}
+<h1 class="h3 mt-2 mb-3">Quản lý phiếu mượn</h1>
+
+<ul class="nav nav-tabs mb-3 flex-wrap">
+    <li class="nav-item"><a class="nav-link @(tt == null && !quaHan ? "active" : "")" asp-action="Index">Tất cả</a></li>
+    @foreach (TrangThaiPhieu t in Enum.GetValues(typeof(TrangThaiPhieu)))
+    {
+        <li class="nav-item">
+            <a class="nav-link @(tt == t ? "active" : "")" asp-action="Index" asp-route-trangThai="@t">
+                @t.TenHienThi() <span class="badge bg-secondary">@(dem.TryGetValue(t, out var n) ? n : 0)</span>
+            </a>
+        </li>
+    }
+    <li class="nav-item">
+        <a class="nav-link text-danger @(quaHan ? "active" : "")" asp-action="Index" asp-route-quaHan="true">
+            Quá hạn <span class="badge bg-danger">@ViewBag.SoQuaHan</span>
+        </a>
+    </li>
+</ul>
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width:480px">
+    <input type="hidden" name="trangThai" value="@tt" />
+    <input type="hidden" name="quaHan" value="@quaHan.ToString().ToLower()" />
+    <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Mã phiếu, tên / tài khoản độc giả" />
+    <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+</form>
+
+<div class="card mb-4">
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>Mã phiếu</th><th>Độc giả</th><th>Ngày đăng ký</th><th class="text-center">Số cuốn</th><th>Hạn trả</th><th>Trạng thái</th><th class="text-end">Tiền phạt</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Items)
+                {
+                    <tr class="@(p.QuaHan ? "table-danger" : p.TrangThai == TrangThaiPhieu.ChoDuyet ? "table-warning" : "")">
+                        <td class="fw-semibold">@p.MaPhieu</td>
+                        <td>@p.DocGia?.HoTen <div class="small text-muted">@p.DocGia?.TenDangNhap</div></td>
+                        <td>@p.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-center">@p.ChiTietPhieuMuons.Sum(c => c.SoLuong)</td>
+                        <td>@(p.HanTra?.ToString("dd/MM/yyyy") ?? "-")</td>
+                        <td><partial name="_TrangThaiPhieu" model="p" /></td>
+                        <td class="text-end">@(p.TienPhat > 0 ? p.TienPhat.ToString("N0") + " đ" : "-")</td>
+                        <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@p.PhieuMuonId" class="btn btn-sm btn-primary">Xử lý</a></td>
+                    </tr>
+                }
+                @if (!Model.Items.Any()) { <tr><td colspan="8" class="text-center text-muted py-4">Không có phiếu mượn.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.TotalItems phiếu</span>
+        <partial name="_PhanTrangLink" model="(Model.Page, Model.TotalPages)" />
+    </div>
+</div>

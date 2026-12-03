@@ -1,0 +1,24 @@
+flowchart LR
+  R["Trang chủ /"]
+  R --> S["Kho sách /Sach<br/>(lọc, tìm, phân trang AJAX)"]
+  S --> SC["Chi tiết sách /Sach/ChiTiet/{id}"]
+  R --> GT["Nội quy /Home/GioiThieu"]
+  R --> TK["Tài khoản"]
+  TK --> DN["Đăng nhập"] & DK["Đăng ký"] & HS["Hồ sơ"] & MK["Đổi mật khẩu"]
+  R --> GM["Giỏ mượn /GioMuon 🔒Độc giả"]
+  GM --> PM["Lịch sử mượn /PhieuMuon 🔒Độc giả"]
+  PM --> PMC["Chi tiết phiếu"]
+  R --> AD["Khu quản trị /Admin 🔒Thủ thư, Admin"]
+  AD --> DB["Dashboard"]
+  AD --> APM["Phiếu mượn<br/>(duyệt, từ chối, trả sách)"]
+  AD --> AS["Sách (CRUD, upload)"]
+  AD --> ADM["Thể loại / Tác giả / NXB (CRUD)"]
+  AD --> AND["Người dùng 🔒Admin"]
+  R --> API["RESTful API /api/* + /swagger"]
+  API --> A1["/api/sach"] & A2["/api/theloai"] & A3["/api/phieumuon"]
+  classDef lock fill:#fff3cd,stroke:#b8860b
+  class GM,PM,PMC lock
+  classDef adm fill:#e2e3e5,stroke:#333
+  class AD,DB,APM,AS,ADM,AND adm
+  classDef api fill:#d1e7dd,stroke:#146c43
+  class API,A1,A2,A3 api

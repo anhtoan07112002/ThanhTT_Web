@@ -1,0 +1,52 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string c) => controller == c ? "active" : "";
+    int soChoDuyet = ViewBag.SoPhieuChoDuyet;
+}
+<div id="layoutSidenav_nav">
+    <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+        <div class="sb-sidenav-menu">
+            <div class="nav">
+                <div class="sb-sidenav-menu-heading">@L["Tổng quan"]</div>
+                <a class="nav-link @Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div> Dashboard
+                </a>
+
+                <div class="sb-sidenav-menu-heading">@L["Mượn trả"]</div>
+                <a class="nav-link @Active("PhieuMuon")" asp-area="Admin" asp-controller="PhieuMuon" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-file-signature"></i></div> @L["Phiếu mượn"]
+                    @if (soChoDuyet > 0)
+                    {
+                        <span class="badge bg-warning text-dark ms-auto">@soChoDuyet</span>
+                    }
+                </a>
+
+                <div class="sb-sidenav-menu-heading">@L["Danh mục"]</div>
+                <a class="nav-link @Active("Sach")" asp-area="Admin" asp-controller="Sach" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-book"></i></div> @L["Sách"]
+                </a>
+                <a class="nav-link @Active("TheLoai")" asp-area="Admin" asp-controller="TheLoai" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-tags"></i></div> @L["Thể loại"]
+                </a>
+                <a class="nav-link @Active("TacGia")" asp-area="Admin" asp-controller="TacGia" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-feather"></i></div> @L["Tác giả"]
+                </a>
+                <a class="nav-link @Active("NhaXuatBan")" asp-area="Admin" asp-controller="NhaXuatBan" asp-action="Index">
+                    <div class="sb-nav-link-icon"><i class="fas fa-building"></i></div> @L["Nhà xuất bản"]
+                </a>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <div class="sb-sidenav-menu-heading">@L["Hệ thống"]</div>
+                    <a class="nav-link @Active("NguoiDung")" asp-area="Admin" asp-controller="NguoiDung" asp-action="Index">
+                        <div class="sb-nav-link-icon"><i class="fas fa-users"></i></div> @L["Người dùng"]
+                    </a>
+                }
+            </div>
+        </div>
+        <div class="sb-sidenav-footer">
+            <div class="small">@L["Đăng nhập với vai trò"]:</div>
+            @(User.IsInRole("Admin") ? L["Quản trị viên"] : L["Thủ thư"])
+        </div>
+    </nav>
+</div>

@@ -1,0 +1,279 @@
+SQL> SET LINESIZE 200
+SQL> SET PAGESIZE 100
+SQL> COLUMN TEN_SACH FORMAT A35
+SQL> COLUMN TEN_THE_LOAI FORMAT A22
+SQL> COLUMN TEN_TAC_GIA FORMAT A22
+SQL> COLUMN HO_TEN FORMAT A18
+SQL> COLUMN TEN_NXB FORMAT A22
+SQL> ALTER SESSION SET NLS_DATE_FORMAT = 'DD/MM/YYYY';
+
+Session altered.
+
+SQL> 
+SQL> PROMPT === Q1. Truy vấn cơ bản: sách xuất bản từ năm 2020, sắp xếp theo giá giảm dần
+=== Q1. Truy vấn cơ bản: sách xuất bản từ năm 2020, sắp xếp theo giá giảm dần
+SQL> SELECT MA_SACH, TEN_SACH, NAM_XUAT_BAN, GIA_BIA
+  2  FROM SACH
+  3  WHERE NAM_XUAT_BAN >= 2020
+  4  ORDER BY GIA_BIA DESC;
+
+MA_SACH    TEN_SACH			       NAM_XUAT_BAN    GIA_BIA
+---------- ----------------------------------- ------------ ----------
+S0013      Sapiens: Lược sử loài người                 2021     199000
+S0020      Việt Nam sử lược                            2020     180000
+S0006      Kafka bên bờ biển                           2020     165000
+S0009      Harry Potter và Phòng chứa Bí mật           2022     160000
+S0005      Rừng Na Uy                                  2021     155000
+S0008      Harry Potter và Hòn đá Phù thủy             2022     150000
+S0012      Lược sử thời gian                           2020     120000
+S0010      Đắc nhân tâm                                2021      86000
+S0007      Nhà giả kim                                 2020      79000
+S0003      Dế Mèn phiêu lưu ký                         2020      60000
+S0019      Kính vạn hoa - Tập 1                        2021      45000
+S0018      Tin học 12                                  2024      27000
+S0017      Tin học 11                                  2023      26000
+S0016      Tin học 10                                  2022      25000
+
+14 rows selected.
+
+SQL> 
+SQL> PROMPT === Q2. Kết nối nhiều bảng (JOIN): sách kèm thể loại, tác giả, nhà xuất bản
+=== Q2. Kết nối nhiều bảng (JOIN): sách kèm thể loại, tác giả, nhà xuất bản
+SQL> SELECT s.MA_SACH, s.TEN_SACH, tl.TEN_THE_LOAI, tg.TEN_TAC_GIA, n.TEN_NXB
+  2  FROM SACH s
+  3  JOIN THE_LOAI tl	 ON tl.MA_THE_LOAI = s.MA_THE_LOAI
+  4  JOIN TAC_GIA tg	 ON tg.MA_TAC_GIA = s.MA_TAC_GIA
+  5  JOIN NHA_XUAT_BAN n ON n.MA_NXB = s.MA_NXB
+  6  ORDER BY tl.TEN_THE_LOAI, s.TEN_SACH;
+
+MA_SACH    TEN_SACH			       TEN_THE_LOAI	      TEN_TAC_GIA	     TEN_NXB
+---------- ----------------------------------- ---------------------- ---------------------- ----------------------
+S0016      Tin học 10                          Giáo trình - Tham khảo Nhiều tác giả          NXB Giáo dục Việt Nam
+S0017      Tin học 11                          Giáo trình - Tham khảo Nhiều tác giả          NXB Giáo dục Việt Nam
+S0018      Tin học 12                          Giáo trình - Tham khảo Nhiều tác giả          NXB Giáo dục Việt Nam
+S0011      Clean Code - Mã sạch                Khoa học - Công nghệ   Robert C. Martin       NXB Tổng hợp TP.HCM
+S0012      Lược sử thời gian                   Khoa học - Công nghệ   Stephen Hawking        NXB Trẻ
+S0010      Đắc nhân tâm                        Kinh tế - Kỹ năng      Dale Carnegie          NXB Tổng hợp TP.HCM
+S0013      Sapiens: Lược sử loài người         Lịch sử - Xã hội       Yuval Noah Harari      NXB Văn học
+S0020      Việt Nam sử lược                    Lịch sử - Xã hội       Nhiều tác giả          NXB Hội Nhà văn
+S0003      Dế Mèn phiêu lưu ký                 Thiếu nhi              Tô Hoài                NXB Kim Đồng
+S0014      Hoàng tử bé                         Thiếu nhi              Antoine de Saint-Exupé NXB Kim Đồng
+								      ry
+
+S0019      Kính vạn hoa - Tập 1                Thiếu nhi              Nguyễn Nhật Ánh        NXB Kim Đồng
+S0015      Cho tôi xin một vé đi tuổi thơ      Văn học Việt Nam       Nguyễn Nhật Ánh        NXB Trẻ
+S0002      Mắt biếc                            Văn học Việt Nam       Nguyễn Nhật Ánh        NXB Trẻ
+S0001      Tôi thấy hoa vàng trên cỏ xanh      Văn học Việt Nam       Nguyễn Nhật Ánh        NXB Trẻ
+S0004      Tắt đèn                             Văn học Việt Nam       Ngô Tất Tố             NXB Văn học
+S0008      Harry Potter và Hòn đá Phù thủy     Văn học nước ngoài     J.K. Rowling           NXB Trẻ
+S0009      Harry Potter và Phòng chứa Bí mật   Văn học nước ngoài     J.K. Rowling           NXB Trẻ
+S0006      Kafka bên bờ biển                   Văn học nước ngoài     Haruki Murakami        NXB Hội Nhà văn
+S0007      Nhà giả kim                         Văn học nước ngoài     Paulo Coelho           NXB Văn học
+S0005      Rừng Na Uy                          Văn học nước ngoài     Haruki Murakami        NXB Hội Nhà văn
+
+20 rows selected.
+
+SQL> 
+SQL> PROMPT === Q3. Tìm kiếm gần đúng (LIKE, UPPER): sách có chữ "harry" trong tên
+=== Q3. Tìm kiếm gần đúng (LIKE, UPPER): sách có chữ "harry" trong tên
+SQL> SELECT MA_SACH, TEN_SACH FROM SACH WHERE UPPER(TEN_SACH) LIKE '%HARRY%';
+
+MA_SACH    TEN_SACH
+---------- -----------------------------------
+S0008      Harry Potter và Hòn đá Phù thủy
+S0009      Harry Potter và Phòng chứa Bí mật
+
+SQL> 
+SQL> PROMPT === Q4. Nhóm (GROUP BY) + hàm thống kê: số đầu sách, tổng số bản, giá trung bình theo thể loại
+=== Q4. Nhóm (GROUP BY) + hàm thống kê: số đầu sách, tổng số bản, giá trung bình theo thể loại
+SQL> SELECT tl.TEN_THE_LOAI,
+  2  	    COUNT(s.MA_SACH)	      AS SO_DAU_SACH,
+  3  	    NVL(SUM(s.SO_LUONG), 0)   AS TONG_SO_BAN,
+  4  	    ROUND(AVG(s.GIA_BIA))     AS GIA_TB,
+  5  	    MAX(s.GIA_BIA)	      AS GIA_CAO_NHAT
+  6  FROM THE_LOAI tl LEFT JOIN SACH s ON s.MA_THE_LOAI = tl.MA_THE_LOAI
+  7  GROUP BY tl.TEN_THE_LOAI
+  8  ORDER BY SO_DAU_SACH DESC;
+
+TEN_THE_LOAI	       SO_DAU_SACH TONG_SO_BAN	   GIA_TB GIA_CAO_NHAT
+---------------------- ----------- ----------- ---------- ------------
+Văn học nước ngoài               5          17     141800       165000
+Văn học Việt Nam                 4          17      96250       125000
+Giáo trình - Tham khảo           3          30      26000        27000
+Thiếu nhi                        3          15      51667        60000
+Khoa học - Công nghệ             2           7     165000       210000
+Lịch sử - Xã hội                 2           5     189500       199000
+Kinh tế - Kỹ năng                1           6      86000        86000
+Tâm lý học                       0           0
+
+8 rows selected.
+
+SQL> 
+SQL> PROMPT === Q5. GROUP BY ... HAVING: tác giả có từ 2 đầu sách trở lên
+=== Q5. GROUP BY ... HAVING: tác giả có từ 2 đầu sách trở lên
+SQL> SELECT tg.TEN_TAC_GIA, COUNT(*) AS SO_DAU_SACH
+  2  FROM TAC_GIA tg JOIN SACH s ON s.MA_TAC_GIA = tg.MA_TAC_GIA
+  3  GROUP BY tg.TEN_TAC_GIA
+  4  HAVING COUNT(*) >= 2
+  5  ORDER BY SO_DAU_SACH DESC;
+
+TEN_TAC_GIA	       SO_DAU_SACH
+---------------------- -----------
+Nguyễn Nhật Ánh                  4
+Nhiều tác giả                    4
+J.K. Rowling			 2
+Haruki Murakami 		 2
+
+SQL> 
+SQL> PROMPT === Q6. Truy vấn lồng (subquery so sánh): sách có giá bìa cao hơn giá trung bình
+=== Q6. Truy vấn lồng (subquery so sánh): sách có giá bìa cao hơn giá trung bình
+SQL> SELECT MA_SACH, TEN_SACH, GIA_BIA
+  2  FROM SACH
+  3  WHERE GIA_BIA > (SELECT AVG(GIA_BIA) FROM SACH)
+  4  ORDER BY GIA_BIA DESC;
+
+MA_SACH    TEN_SACH				  GIA_BIA
+---------- ----------------------------------- ----------
+S0011      Clean Code - Mã sạch                    210000
+S0013      Sapiens: Lược sử loài người             199000
+S0020      Việt Nam sử lược                        180000
+S0006      Kafka bên bờ biển                       165000
+S0009      Harry Potter và Phòng chứa Bí mật       160000
+S0005      Rừng Na Uy                              155000
+S0008      Harry Potter và Hòn đá Phù thủy         150000
+S0001      Tôi thấy hoa vàng trên cỏ xanh          125000
+S0012      Lược sử thời gian                       120000
+S0002      Mắt biếc                                110000
+
+10 rows selected.
+
+SQL> 
+SQL> PROMPT === Q7. Truy vấn lồng (NOT EXISTS): sách chưa từng được mượn
+=== Q7. Truy vấn lồng (NOT EXISTS): sách chưa từng được mượn
+SQL> SELECT s.MA_SACH, s.TEN_SACH
+  2  FROM SACH s
+  3  WHERE NOT EXISTS (SELECT 1 FROM CHI_TIET_PHIEU_MUON c WHERE c.MA_SACH = s.MA_SACH);
+
+MA_SACH    TEN_SACH
+---------- -----------------------------------
+S0003      Dế Mèn phiêu lưu ký
+S0004      Tắt đèn
+S0015      Cho tôi xin một vé đi tuổi thơ
+S0017      Tin học 11
+S0018      Tin học 12
+S0020      Việt Nam sử lược
+
+6 rows selected.
+
+SQL> 
+SQL> PROMPT === Q8. Truy vấn lồng (IN): độc giả đang có phiếu quá hạn
+=== Q8. Truy vấn lồng (IN): độc giả đang có phiếu quá hạn
+SQL> SELECT MA_ND, HO_TEN, DIEN_THOAI
+  2  FROM NGUOI_DUNG
+  3  WHERE MA_ND IN (SELECT MA_DOC_GIA FROM PHIEU_MUON
+  4  		     WHERE TRANG_THAI = 'DANGMUON' AND HAN_TRA < TRUNC(SYSDATE));
+
+     MA_ND HO_TEN	      DIEN_THOAI
+---------- ------------------ ---------------
+         6 Phạm Minh Châu     0912000003
+
+SQL> 
+SQL> PROMPT === Q9. Hàm ngày tháng + CASE: tình trạng phiếu đang mượn, số ngày còn lại / quá hạn
+=== Q9. Hàm ngày tháng + CASE: tình trạng phiếu đang mượn, số ngày còn lại / quá hạn
+SQL> SELECT p.SO_PHIEU, nd.HO_TEN, p.NGAY_MUON, p.HAN_TRA,
+  2  	    p.HAN_TRA - TRUNC(SYSDATE) AS SO_NGAY_CON_LAI,
+  3  	    CASE WHEN p.HAN_TRA < TRUNC(SYSDATE) THEN 'Quá hạn' ELSE 'Trong hạn' END AS TINH_TRANG
+  4  FROM PHIEU_MUON p JOIN NGUOI_DUNG nd ON nd.MA_ND = p.MA_DOC_GIA
+  5  WHERE p.TRANG_THAI = 'DANGMUON'
+  6  ORDER BY p.HAN_TRA;
+
+SO_PHIEU	     HO_TEN		NGAY_MUON  HAN_TRA    SO_NGAY_CON_LAI TINH_TRANG
+-------------------- ------------------ ---------- ---------- --------------- -----------
+PM-0004              Phạm Minh Châu     13/11/2026 27/11/2026              -5 Quá hạn
+PM-0007              Vũ Đức Dũng        21/11/2026 05/12/2026               3 Trong hạn
+PM-0003              Trần Văn An        28/11/2026 12/12/2026              10 Trong hạn
+
+SQL> 
+SQL> PROMPT === Q10. Top-N (FETCH FIRST): 5 sách được mượn nhiều nhất
+=== Q10. Top-N (FETCH FIRST): 5 sách được mượn nhiều nhất
+SQL> SELECT s.TEN_SACH, SUM(c.SO_LUONG) AS LUOT_MUON
+  2  FROM CHI_TIET_PHIEU_MUON c
+  3  JOIN PHIEU_MUON p ON p.MA_PHIEU = c.MA_PHIEU AND p.TRANG_THAI IN ('DANGMUON', 'DATRA')
+  4  JOIN SACH s ON s.MA_SACH = c.MA_SACH
+  5  GROUP BY s.TEN_SACH
+  6  ORDER BY LUOT_MUON DESC, s.TEN_SACH
+  7  FETCH FIRST 5 ROWS ONLY;
+
+TEN_SACH			     LUOT_MUON
+----------------------------------- ----------
+Tin học 10                                   3
+Sapiens: Lược sử loài người                  2
+Clean Code - Mã sạch                         1
+Harry Potter và Hòn đá Phù thủy              1
+Lược sử thời gian                            1
+
+SQL> 
+SQL> PROMPT === Q11. Hàm cửa sổ (RANK OVER PARTITION): sách đắt nhất trong từng thể loại
+=== Q11. Hàm cửa sổ (RANK OVER PARTITION): sách đắt nhất trong từng thể loại
+SQL> SELECT TEN_THE_LOAI, TEN_SACH, GIA_BIA
+  2  FROM (SELECT tl.TEN_THE_LOAI, s.TEN_SACH, s.GIA_BIA,
+  3  		  RANK() OVER (PARTITION BY s.MA_THE_LOAI ORDER BY s.GIA_BIA DESC) AS HANG
+  4  	   FROM SACH s JOIN THE_LOAI tl ON tl.MA_THE_LOAI = s.MA_THE_LOAI)
+  5  WHERE HANG = 1
+  6  ORDER BY TEN_THE_LOAI;
+
+TEN_THE_LOAI	       TEN_SACH 			      GIA_BIA
+---------------------- ----------------------------------- ----------
+Giáo trình - Tham khảo Tin học 12                               27000
+Khoa học - Công nghệ   Clean Code - Mã sạch                    210000
+Kinh tế - Kỹ năng      Đắc nhân tâm                             86000
+Lịch sử - Xã hội       Sapiens: Lược sử loài người             199000
+Thiếu nhi              Dế Mèn phiêu lưu ký                      60000
+Văn học Việt Nam       Tôi thấy hoa vàng trên cỏ xanh          125000
+Văn học nước ngoài     Kafka bên bờ biển                       165000
+
+7 rows selected.
+
+SQL> 
+SQL> PROMPT === Q12. Thống kê theo trạng thái phiếu + tổng tiền phạt (GROUP BY ROLLUP)
+=== Q12. Thống kê theo trạng thái phiếu + tổng tiền phạt (GROUP BY ROLLUP)
+SQL> SELECT NVL(TRANG_THAI, 'TỔNG CỘNG') AS NHOM_TRANG_THAI, COUNT(*) AS SO_PHIEU, SUM(TIEN_PHAT) AS TONG_PHAT
+  2  FROM PHIEU_MUON
+  3  GROUP BY ROLLUP (TRANG_THAI)
+  4  ORDER BY GROUPING(TRANG_THAI), TRANG_THAI;
+
+NHOM_TRANG_TH	SO_PHIEU  TONG_PHAT
+------------- ---------- ----------
+CHODUYET	       1	  0
+DAHUY		       1	  0
+DANGMUON	       3	  0
+DATRA		       2      40000
+TUCHOI		       1	  0
+TỔNG CỘNG              8      40000
+
+6 rows selected.
+
+SQL> 
+SQL> PROMPT === Q13. Thống kê theo độc giả: số phiếu, số cuốn đã mượn, tổng tiền phạt (LEFT JOIN + hàm gộp)
+=== Q13. Thống kê theo độc giả: số phiếu, số cuốn đã mượn, tổng tiền phạt (LEFT JOIN + hàm gộp)
+SQL> SELECT nd.HO_TEN,
+  2  	    COUNT(DISTINCT p.MA_PHIEU) AS SO_PHIEU,
+  3  	    NVL(SUM(c.SO_LUONG), 0)    AS SO_CUON,
+  4  	    NVL(MAX(p.TIEN_PHAT), 0)   AS PHAT_CAO_NHAT
+  5  FROM NGUOI_DUNG nd
+  6  LEFT JOIN PHIEU_MUON p ON p.MA_DOC_GIA = nd.MA_ND
+  7  LEFT JOIN CHI_TIET_PHIEU_MUON c ON c.MA_PHIEU = p.MA_PHIEU
+  8  WHERE nd.VAI_TRO = 'DOCGIA'
+  9  GROUP BY nd.HO_TEN
+ 10  ORDER BY SO_CUON DESC;
+
+HO_TEN		     SO_PHIEU	 SO_CUON PHAT_CAO_NHAT
+------------------ ---------- ---------- -------------
+Vũ Đức Dũng                 2          5             0
+Lê Thị Bình                 2          4         40000
+Trần Văn An                 2          4             0
+Phạm Minh Châu              2          4             0
+Đỗ Thu Hà                   0          0             0
+
+SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

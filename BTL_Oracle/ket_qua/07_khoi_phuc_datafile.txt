@@ -1,0 +1,231 @@
+===== B1. Bật chế độ ARCHIVELOG (cần để phục hồi đến thời điểm hiện tại)
+SQL> SELECT LOG_MODE FROM V$DATABASE;
+
+LOG_MODE
+------------
+ARCHIVELOG
+
+1 row selected.
+
+
+(CSDL đã ở chế độ ARCHIVELOG, bỏ qua bước bật)
+===== B2. Sao lưu tablespace TS_THUVIEN bằng RMAN
+
+Recovery Manager: Release 23.26.4.0.0 - Production on Wed Dec 2 23:15:29 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1518998245)
+
+RMAN> BACKUP TABLESPACE FREEPDB1:TS_THUVIEN;
+Starting backup at 02-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=236 device type=DISK
+channel ORA_DISK_1: starting full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00016 name=/opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+channel ORA_DISK_1: starting piece 1 at 02-DEC-26
+channel ORA_DISK_1: finished piece 1 at 02-DEC-26
+piece handle=/opt/oracle/product/26ai/dbhomeFree/dbs/08jk9v0j_8_1_1 tag=TAG20261202T231531 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+Finished backup at 02-DEC-26
+
+Starting Control File and SPFILE Autobackup at 02-DEC-26
+piece handle=/opt/oracle/product/26ai/dbhomeFree/dbs/c-1518998245-20261202-04 comment=NONE
+Finished Control File and SPFILE Autobackup at 02-DEC-26
+
+
+RMAN> LIST BACKUP OF TABLESPACE FREEPDB1:TS_THUVIEN SUMMARY;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+2       B  F  A DISK        02-DEC-26       1       1       NO         TAG20261202T225902
+4       B  F  A DISK        02-DEC-26       1       1       NO         TAG20261202T225940
+6       B  F  A DISK        02-DEC-26       1       1       NO         TAG20261202T225957
+8       B  F  A DISK        02-DEC-26       1       1       NO         TAG20261202T231531
+
+
+RMAN> 
+
+Recovery Manager complete.
+
+===== B3. Thêm dữ liệu SAU khi sao lưu (để chứng minh RECOVER áp dụng archive/redo log)
+THUVIEN SQL> DELETE FROM THE_LOAI WHERE TEN_THE_LOAI = 'Tâm lý học';
+  INSERT INTO THE_LOAI (TEN_THE_LOAI, MO_TA) VALUES ('Tâm lý học', 'Thêm sau khi backup');
+  COMMIT;
+  SELECT MA_THE_LOAI, TEN_THE_LOAI FROM THE_LOAI ORDER BY MA_THE_LOAI;
+
+1 row deleted.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+MA_THE_LOAI TEN_THE_LOAI
+----------- ------------------------------
+          1 Văn học Việt Nam
+          2 Văn học nước ngoài
+          3 Khoa học - Công nghệ
+          4 Kinh tế - Kỹ năng
+          5 Thiếu nhi
+          6 Lịch sử - Xã hội
+          7 Giáo trình - Tham khảo
+         68 Tâm lý học
+
+8 rows selected.
+
+
+SQL> ALTER SYSTEM ARCHIVE LOG CURRENT;
+
+System altered.
+
+
+===== B4. Giả lập sự cố: xóa mất datafile /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+$ ls -l /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+-rw-r----- 1 oracle oinstall 104865792 Dec  2 23:15 /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+$ rm -f /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+$ ls -l /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+ls: cannot access '/opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf': No such file or directory
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+  ALTER SYSTEM FLUSH BUFFER_CACHE;
+
+Session altered.
+
+
+System altered.
+
+
+--- Truy cập dữ liệu sau khi mất file:
+THUVIEN SQL> SELECT COUNT(*) FROM THE_LOAI;
+SELECT COUNT(*) FROM THE_LOAI
+                     *
+ERROR at line 1:
+ORA-01116: error in opening database file 16
+ORA-01110: data file 16: '/opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf'
+ORA-27041: unable to open file
+Linux-x86_64 Error: 2: No such file or directory
+Additional information: 3
+Help: https://docs.oracle.com/error-help/db/ora-01116/
+
+
+
+SQL> SELECT FILE#, NAME, STATUS FROM V$DATAFILE WHERE NAME = '/opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf';
+  SELECT FILE#, ERROR FROM V$RECOVER_FILE;
+
+     FILE# NAME 							STATUS
+---------- ------------------------------------------------------------ -------
+	16 /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf		ONLINE
+
+1 row selected.
+
+
+no rows selected
+
+
+===== B5. Khôi phục: OFFLINE datafile -> RESTORE -> RECOVER -> ONLINE (PDB vẫn mở cho các tablespace khác)
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+  ALTER DATABASE DATAFILE 16 OFFLINE;
+  SELECT FILE#, STATUS FROM V$DATAFILE WHERE FILE# = 16;
+
+Session altered.
+
+
+Database altered.
+
+
+     FILE# STATUS
+---------- -------
+	16 RECOVER
+
+1 row selected.
+
+
+
+Recovery Manager: Release 23.26.4.0.0 - Production on Wed Dec 2 23:15:37 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1518998245)
+
+RMAN> RESTORE DATAFILE 16;
+Starting restore at 02-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=225 device type=DISK
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00016 to /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/product/26ai/dbhomeFree/dbs/08jk9v0j_8_1_1
+channel ORA_DISK_1: piece handle=/opt/oracle/product/26ai/dbhomeFree/dbs/08jk9v0j_8_1_1 tag=TAG20261202T231531
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+Finished restore at 02-DEC-26
+
+
+RMAN> RECOVER DATAFILE 16;
+Starting recover at 02-DEC-26
+using channel ORA_DISK_1
+
+starting media recovery
+media recovery complete, elapsed time: 00:00:00
+
+Finished recover at 02-DEC-26
+
+
+RMAN> 
+
+Recovery Manager complete.
+
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+  ALTER DATABASE DATAFILE 16 ONLINE;
+  SELECT FILE#, STATUS FROM V$DATAFILE WHERE FILE# = 16;
+
+Session altered.
+
+
+Database altered.
+
+
+     FILE# STATUS
+---------- -------
+	16 ONLINE
+
+1 row selected.
+
+
+$ ls -l /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+-rw-r----- 1 oracle oinstall 104865792 Dec  2 23:15 /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf
+===== B6. Kiểm tra dữ liệu sau khôi phục (có cả bản ghi thêm sau backup)
+THUVIEN SQL> SELECT MA_THE_LOAI, TEN_THE_LOAI FROM THE_LOAI ORDER BY MA_THE_LOAI;
+  SELECT COUNT(*) AS SO_SACH FROM SACH;
+
+MA_THE_LOAI TEN_THE_LOAI
+----------- ------------------------------
+          1 Văn học Việt Nam
+          2 Văn học nước ngoài
+          3 Khoa học - Công nghệ
+          4 Kinh tế - Kỹ năng
+          5 Thiếu nhi
+          6 Lịch sử - Xã hội
+          7 Giáo trình - Tham khảo
+         68 Tâm lý học
+
+8 rows selected.
+
+
+   SO_SACH
+----------
+	20
+
+1 row selected.
+
+

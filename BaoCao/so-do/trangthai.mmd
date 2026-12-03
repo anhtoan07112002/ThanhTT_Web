@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> ChoDuyet : Độc giả gửi phiếu
+  ChoDuyet --> DangMuon : Thủ thư duyệt (trừ SoLuongCon, HanTra = +14 ngày)
+  ChoDuyet --> TuChoi : Thủ thư từ chối (ghi lý do)
+  ChoDuyet --> DaHuy : Độc giả tự hủy
+  DangMuon --> DaTra : Ghi nhận trả (cộng lại tồn kho, tính phạt 5.000đ/cuốn/ngày trễ)
+  DaTra --> [*]
+  TuChoi --> [*]
+  DaHuy --> [*]

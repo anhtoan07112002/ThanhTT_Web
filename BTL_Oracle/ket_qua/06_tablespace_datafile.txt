@@ -1,0 +1,248 @@
+SQL> SET LINESIZE 200
+SQL> SET PAGESIZE 100
+SQL> COLUMN TABLESPACE_NAME FORMAT A16
+SQL> COLUMN FILE_NAME FORMAT A62
+SQL> COLUMN STATUS FORMAT A10
+SQL> COLUMN AUTOEXTENSIBLE FORMAT A5 HEADING AUTO
+SQL> COLUMN CONTENTS FORMAT A10
+SQL> COLUMN SEGMENT_NAME FORMAT A22
+SQL> COLUMN SEGMENT_TYPE FORMAT A8
+SQL> COLUMN EXTENT_MANAGEMENT FORMAT A6 HEADING EXTENT
+SQL> COLUMN SEGMENT_SPACE_MANAGEMENT FORMAT A7 HEADING SEGMENT
+SQL> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SQL> COLUMN BIGFILE FORMAT A7
+SQL> 
+SQL> -- Dọn dẹp nếu chạy lại
+SQL> BEGIN
+  2  	 FOR t IN (SELECT TABLESPACE_NAME FROM DBA_TABLESPACES WHERE TABLESPACE_NAME IN ('TS_LUU_TRU', 'TS_LUU_TRU_CU')) LOOP
+  3  	     EXECUTE IMMEDIATE 'DROP TABLESPACE ' || t.TABLESPACE_NAME || ' INCLUDING CONTENTS AND DATAFILES';
+  4  	 END LOOP;
+  5  END;
+  6  /
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> -- ---------- 1. THÊM tablespace mới ----------
+SQL> -- Lưu ý: Oracle 26ai Free tạo BIGFILE tablespace mặc định (1 datafile duy nhất).
+SQL> -- Tạo SMALLFILE để có thể gắn nhiều datafile cho 1 tablespace.
+SQL> CREATE SMALLFILE TABLESPACE TS_LUU_TRU
+  2  	 DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf' SIZE 20M
+  3  	 AUTOEXTEND OFF;
+
+Tablespace created.
+
+SQL> 
+SQL> -- Thêm datafile thứ 2 cho tablespace
+SQL> ALTER TABLESPACE TS_LUU_TRU
+  2  	 ADD DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf' SIZE 10M;
+
+Tablespace altered.
+
+SQL> 
+SQL> SELECT TABLESPACE_NAME, FILE_ID, FILE_NAME, BYTES/1024/1024 AS MB, AUTOEXTENSIBLE, STATUS
+  2  FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'TS_LUU_TRU';
+
+TABLESPACE_NAME     FILE_ID FILE_NAME								   MB AUTO  STATUS
+---------------- ---------- -------------------------------------------------------------- ---------- ----- ----------
+TS_LUU_TRU		 24 /opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf			   20 NO    AVAILABLE
+TS_LUU_TRU		 25 /opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf			   10 NO    AVAILABLE
+
+SQL> 
+SQL> -- ---------- 2. SỬA tablespace / datafile ----------
+SQL> -- Tăng kích thước datafile
+SQL> ALTER DATABASE DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf' RESIZE 40M;
+
+Database altered.
+
+SQL> -- Bật tự động mở rộng
+SQL> ALTER DATABASE DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf'
+  2  	 AUTOEXTEND ON NEXT 5M MAXSIZE 100M;
+
+Database altered.
+
+SQL> SELECT FILE_NAME, BYTES/1024/1024 AS MB, AUTOEXTENSIBLE, MAXBYTES/1024/1024 AS MAX_MB, INCREMENT_BY
+  2  FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'TS_LUU_TRU';
+
+FILE_NAME							       MB AUTO	    MAX_MB INCREMENT_BY
+-------------------------------------------------------------- ---------- ----- ---------- ------------
+/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf		       40 YES	       100	    640
+/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf		       10 NO		 0	      0
+
+SQL> -- Tắt tự động mở rộng
+SQL> ALTER DATABASE DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf' AUTOEXTEND OFF;
+
+Database altered.
+
+SQL> SELECT FILE_NAME, AUTOEXTENSIBLE FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'TS_LUU_TRU';
+
+FILE_NAME						       AUTO
+-------------------------------------------------------------- -----
+/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf	       NO
+/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf	       NO
+
+SQL> 
+SQL> -- Đổi tên tablespace
+SQL> ALTER TABLESPACE TS_LUU_TRU RENAME TO TS_LUU_TRU_CU;
+
+Tablespace altered.
+
+SQL> -- Chuyển tablespace sang READ ONLY rồi READ WRITE
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU READ ONLY;
+
+Tablespace altered.
+
+SQL> SELECT TABLESPACE_NAME, STATUS FROM DBA_TABLESPACES WHERE TABLESPACE_NAME = 'TS_LUU_TRU_CU';
+
+TABLESPACE_NAME  STATUS
+---------------- ----------
+TS_LUU_TRU_CU	 READ ONLY
+
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU READ WRITE;
+
+Tablespace altered.
+
+SQL> -- OFFLINE / ONLINE
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU OFFLINE NORMAL;
+
+Tablespace altered.
+
+SQL> SELECT TABLESPACE_NAME, STATUS FROM DBA_TABLESPACES WHERE TABLESPACE_NAME = 'TS_LUU_TRU_CU';
+
+TABLESPACE_NAME  STATUS
+---------------- ----------
+TS_LUU_TRU_CU	 OFFLINE
+
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU ONLINE;
+
+Tablespace altered.
+
+SQL> 
+SQL> -- ---------- 3. DI CHUYỂN datafile sang thư mục khác ----------
+SQL> -- Bản Free không hỗ trợ ALTER DATABASE MOVE DATAFILE online (ORA-00439),
+SQL> -- nên dùng cách truyền thống: OFFLINE -> chép file ở mức HĐH -> RENAME DATAFILE -> ONLINE.
+SQL> -- Bước chép file thực hiện bằng lệnh HOST của SQL*Plus.
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU OFFLINE NORMAL;
+
+Tablespace altered.
+
+SQL> HOST mkdir -p /opt/oracle/oradata/FREE/FREEPDB1/luu_tru && mv /opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf /opt/oracle/oradata/FREE/FREEPDB1/luu_tru/ts_luu_tru02.dbf && ls -l /opt/oracle/oradata/FREE/FREEPDB1/luu_tru
+total 10248
+-rw-r----- 1 oracle oinstall 10493952 Dec  2 23:13 ts_luu_tru02.dbf
+
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU RENAME DATAFILE
+  2  	 '/opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru02.dbf' TO '/opt/oracle/oradata/FREE/FREEPDB1/luu_tru/ts_luu_tru02.dbf';
+
+Tablespace altered.
+
+SQL> ALTER TABLESPACE TS_LUU_TRU_CU ONLINE;
+
+Tablespace altered.
+
+SQL> SELECT FILE_ID, FILE_NAME, STATUS FROM DBA_DATA_FILES WHERE TABLESPACE_NAME = 'TS_LUU_TRU_CU';
+
+   FILE_ID FILE_NAME							  STATUS
+---------- -------------------------------------------------------------- ----------
+	24 /opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf		  AVAILABLE
+	25 /opt/oracle/oradata/FREE/FREEPDB1/luu_tru/ts_luu_tru02.dbf	  AVAILABLE
+
+SQL> 
+SQL> -- ---------- 4. TRUY VẤN thông tin tablespace và datafile ----------
+SQL> -- Danh sách tablespace
+SQL> SELECT TABLESPACE_NAME, STATUS, CONTENTS, BIGFILE, EXTENT_MANAGEMENT, SEGMENT_SPACE_MANAGEMENT
+  2  FROM DBA_TABLESPACES ORDER BY TABLESPACE_NAME;
+
+TABLESPACE_NAME  STATUS     CONTENTS   BIGFILE EXTENT SEGMENT
+---------------- ---------- ---------- ------- ------ -------
+SYSAUX		 ONLINE     PERMANENT  YES     LOCAL  AUTO
+SYSTEM		 ONLINE     PERMANENT  YES     LOCAL  MANUAL
+TEMP		 ONLINE     TEMPORARY  NO      LOCAL  MANUAL
+TS_LUU_TRU_CU	 ONLINE     PERMANENT  NO      LOCAL  AUTO
+TS_THUVIEN	 ONLINE     PERMANENT  YES     LOCAL  AUTO
+TS_THUVIEN_TEMP  ONLINE     TEMPORARY  YES     LOCAL  MANUAL
+UNDOTBS1	 ONLINE     UNDO       YES     LOCAL  MANUAL
+USERS		 ONLINE     PERMANENT  YES     LOCAL  AUTO
+
+8 rows selected.
+
+SQL> 
+SQL> -- Dung lượng đã dùng / còn trống từng tablespace
+SQL> SELECT df.TABLESPACE_NAME,
+  2  	    ROUND(df.TONG_MB, 1)			 AS TONG_MB,
+  3  	    ROUND(df.TONG_MB - NVL(fs.TRONG_MB, 0), 1)	 AS DA_DUNG_MB,
+  4  	    ROUND(NVL(fs.TRONG_MB, 0), 1)		 AS CON_TRONG_MB,
+  5  	    ROUND((df.TONG_MB - NVL(fs.TRONG_MB, 0)) / df.TONG_MB * 100, 1) AS PHAN_TRAM_DUNG
+  6  FROM (SELECT TABLESPACE_NAME, SUM(BYTES)/1024/1024 AS TONG_MB FROM DBA_DATA_FILES GROUP BY TABLESPACE_NAME) df
+  7  LEFT JOIN (SELECT TABLESPACE_NAME, SUM(BYTES)/1024/1024 AS TRONG_MB FROM DBA_FREE_SPACE GROUP BY TABLESPACE_NAME) fs
+  8  	    ON fs.TABLESPACE_NAME = df.TABLESPACE_NAME
+  9  ORDER BY df.TABLESPACE_NAME;
+
+TABLESPACE_NAME     TONG_MB DA_DUNG_MB CON_TRONG_MB PHAN_TRAM_DUNG
+---------------- ---------- ---------- ------------ --------------
+SYSAUX			790	 734.3	       55.7		93
+SYSTEM			460	 452.7		7.3	      98.4
+TS_LUU_TRU_CU		 50	     2		 48		 4
+TS_THUVIEN		100	   9.2	       90.8	       9.2
+UNDOTBS1		270	   261		  9	      96.7
+USERS			 72	   9.6	       62.4	      13.3
+
+6 rows selected.
+
+SQL> 
+SQL> -- Datafile và tempfile
+SQL> SELECT TABLESPACE_NAME, FILE_ID, FILE_NAME, BYTES/1024/1024 AS MB, AUTOEXTENSIBLE FROM DBA_DATA_FILES
+  2  ORDER BY TABLESPACE_NAME;
+
+TABLESPACE_NAME     FILE_ID FILE_NAME								   MB AUTO
+---------------- ---------- -------------------------------------------------------------- ---------- -----
+SYSAUX			 13 /opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf			  790 YES
+SYSTEM			 12 /opt/oracle/oradata/FREE/FREEPDB1/system01.dbf			  460 YES
+TS_LUU_TRU_CU		 25 /opt/oracle/oradata/FREE/FREEPDB1/luu_tru/ts_luu_tru02.dbf		   10 NO
+TS_LUU_TRU_CU		 24 /opt/oracle/oradata/FREE/FREEPDB1/ts_luu_tru01.dbf			   40 NO
+TS_THUVIEN		 16 /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien01.dbf			  100 YES
+UNDOTBS1		 14 /opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf			  270 YES
+USERS			 15 /opt/oracle/oradata/FREE/FREEPDB1/users01.dbf			   72 YES
+
+7 rows selected.
+
+SQL> SELECT TABLESPACE_NAME, FILE_NAME, BYTES/1024/1024 AS MB FROM DBA_TEMP_FILES;
+
+TABLESPACE_NAME  FILE_NAME								MB
+---------------- -------------------------------------------------------------- ----------
+TEMP		 /opt/oracle/oradata/FREE/FREEPDB1/temp01.dbf				84
+TS_THUVIEN_TEMP  /opt/oracle/oradata/FREE/FREEPDB1/ts_thuvien_temp01.dbf		50
+
+SQL> 
+SQL> -- Các bảng của đề tài nằm trên tablespace nào
+SQL> SELECT SEGMENT_NAME, SEGMENT_TYPE, TABLESPACE_NAME, BYTES/1024 AS KB
+  2  FROM DBA_SEGMENTS WHERE OWNER = 'THUVIEN' AND SEGMENT_TYPE = 'TABLE' ORDER BY SEGMENT_NAME;
+
+SEGMENT_NAME	       SEGMENT_ TABLESPACE_NAME 	 KB
+---------------------- -------- ---------------- ----------
+CHI_TIET_PHIEU_MUON    TABLE	TS_THUVIEN		 64
+NGUOI_DUNG	       TABLE	TS_THUVIEN		 64
+NHA_XUAT_BAN	       TABLE	TS_THUVIEN		 64
+PHIEU_MUON	       TABLE	TS_THUVIEN		 64
+SACH		       TABLE	TS_THUVIEN		 64
+TAC_GIA 	       TABLE	TS_THUVIEN		 64
+THE_LOAI	       TABLE	TS_THUVIEN		 64
+
+7 rows selected.
+
+SQL> 
+SQL> -- ---------- 5. XÓA tablespace (kèm dữ liệu và datafile) ----------
+SQL> DROP TABLESPACE TS_LUU_TRU_CU INCLUDING CONTENTS AND DATAFILES;
+
+Tablespace dropped.
+
+SQL> SELECT COUNT(*) AS CON_TON_TAI FROM DBA_TABLESPACES WHERE TABLESPACE_NAME = 'TS_LUU_TRU_CU';
+
+CON_TON_TAI
+-----------
+	  0
+
+SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

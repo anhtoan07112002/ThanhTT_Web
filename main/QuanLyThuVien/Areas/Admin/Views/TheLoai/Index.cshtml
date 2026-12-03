@@ -1,0 +1,30 @@
+@model PagedList<TheLoai>
+@{ ViewData["Title"] = "Thể loại"; }
+<h1 class="h3 mt-2 mb-3">Quản lý thể loại</h1>
+<partial name="_TimKiem" model='((string?)ViewBag.TuKhoa, "Thêm thể loại")' />
+<div class="card mb-4">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark"><tr><th>#</th><th>Tên thể loại</th><th>Mô tả</th><th class="text-center">Số đầu sách</th><th class="text-end">Chức năng</th></tr></thead>
+            <tbody>
+                @foreach (var t in Model.Items)
+                {
+                    <tr>
+                        <td>@t.TheLoaiId</td>
+                        <td class="fw-semibold">@t.TenTheLoai</td>
+                        <td class="small text-muted">@t.MoTa</td>
+                        <td class="text-center"><a asp-controller="Sach" asp-action="Index" asp-route-TheLoaiId="@t.TheLoaiId">@t.Sachs.Count</a></td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@t.TheLoaiId" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i></a>
+                            <a asp-action="Delete" asp-route-id="@t.TheLoaiId" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.TotalItems</span>
+        <partial name="_PhanTrangLink" model="(Model.Page, Model.TotalPages)" />
+    </div>
+</div>

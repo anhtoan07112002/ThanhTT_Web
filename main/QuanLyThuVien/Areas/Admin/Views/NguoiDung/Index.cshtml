@@ -1,0 +1,57 @@
+@model PagedList<NguoiDung>
+@{ ViewData["Title"] = "Người dùng"; var vt = ViewBag.VaiTro as VaiTro?; }
+<h1 class="h3 mt-2 mb-3">Quản lý người dùng</h1>
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+    <form method="get" class="d-flex gap-2">
+        <select name="vaiTro" class="form-select" asp-items="Html.GetEnumSelectList<VaiTro>()" onchange="this.form.submit()">
+            <option value="">-- Mọi vai trò --</option>
+        </select>
+        <input name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Tài khoản, họ tên, email" />
+        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+    </form>
+    <a asp-action="Create" class="btn btn-success"><i class="fas fa-plus me-1"></i> Thêm tài khoản</a>
+</div>
+<div class="card mb-4">
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark"><tr><th>Tài khoản</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Vai trò</th><th>Ngày tạo</th><th class="text-center">Trạng thái</th><th class="text-end">Chức năng</th></tr></thead>
+            <tbody>
+                @foreach (var n in Model.Items)
+                {
+                    <tr>
+                        <td class="fw-semibold">@n.TenDangNhap</td>
+                        <td>@n.HoTen</td>
+                        <td>@n.Email</td>
+                        <td>@n.DienThoai</td>
+                        <td><span class="badge @(n.VaiTro == VaiTro.Admin ? "bg-danger" : n.VaiTro == VaiTro.ThuThu ? "bg-primary" : "bg-secondary")">@n.VaiTro.TenHienThi()</span></td>
+                        <td>@n.NgayTao.ToString("dd/MM/yyyy")</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-doi-trang-thai @(n.KichHoat ? "btn-outline-success" : "btn-outline-secondary")" data-id="@n.NguoiDungId">
+                                @(n.KichHoat ? "Hoạt động" : "Đã khóa")
+                            </button>
+                        </td>
+                        <td class="text-end"><a asp-action="Edit" asp-route-id="@n.NguoiDungId" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i></a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.TotalItems tài khoản</span>
+        <partial name="_PhanTrangLink" model="(Model.Page, Model.TotalPages)" />
+    </div>
+</div>
+@section Scripts {
+    <script>
+        // Khóa / mở khóa tài khoản bằng AJAX, cập nhật nút tại chỗ
+        $('.btn-doi-trang-thai').on('click', function () {
+            var $b = $(this);
+            $.post('@Url.Action("DoiTrangThai")', { id: $b.data('id') }, function (res) {
+                thongBao(res.message, res.ok);
+                if (!res.ok) return;
+                $b.toggleClass('btn-outline-success', res.kichHoat).toggleClass('btn-outline-secondary', !res.kichHoat)
+                  .text(res.kichHoat ? 'Hoạt động' : 'Đã khóa');
+            }, 'json');
+        });
+    </script>
+}

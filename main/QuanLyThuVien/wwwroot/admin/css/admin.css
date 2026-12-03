@@ -1,0 +1,7 @@
+/* Bổ sung nhỏ cho template SB Admin */
+.sb-sidenav .nav-link { display: flex; align-items: center; }
+.table td, .table th { vertical-align: middle; }
+.stat-card .icon { font-size: 2.2rem; opacity: .35; }
+.thumb-bia { width: 42px; height: 56px; object-fit: cover; border-radius: 4px; }
+.thumb-bia-trong { width: 42px; height: 56px; border-radius: 4px; background: #e9ecef; display: inline-flex; align-items: center; justify-content: center; color: #adb5bd; }
+#ketQua.dang-tai { opacity: .45; pointer-events: none; }

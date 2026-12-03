@@ -1,0 +1,74 @@
+@model Sach
+@{
+    ViewData["Title"] = Model.TenSach;
+    var cungTheLoai = (List<Sach>)ViewBag.CungTheLoai;
+    var laQuanLy = User.IsInRole("Admin") || User.IsInRole("ThuThu");
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">@L["Trang chủ"]</a></li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-route-TheLoaiId="@Model.TheLoaiId">@Model.TheLoai?.TenTheLoai</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.TenSach</li>
+    </ol>
+</nav>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-4 d-flex justify-content-center">
+                <partial name="_BiaSach" model="Model" view-data='@(new ViewDataDictionary(ViewData) { { "Lop", "cover-lg" } })' />
+            </div>
+            <div class="col-md-8">
+                <h2 class="fw-bold">@Model.TenSach</h2>
+                <p class="text-muted mb-3">@L["Tác giả"]: <strong>@Model.TacGia?.TenTacGia</strong></p>
+                <table class="table table-sm w-auto mb-3">
+                    <tr><th class="pe-4">@L["Mã sách"]</th><td>@Model.MaSach</td></tr>
+                    <tr><th>@L["Thể loại"]</th><td>@Model.TheLoai?.TenTheLoai</td></tr>
+                    <tr><th>@L["Nhà xuất bản"]</th><td>@Model.NhaXuatBan?.TenNhaXuatBan</td></tr>
+                    <tr><th>@L["Năm xuất bản"]</th><td>@Model.NamXuatBan</td></tr>
+                    <tr><th>@L["Số trang"]</th><td>@Model.SoTrang</td></tr>
+                    <tr><th>@L["Giá bìa"]</th><td>@Model.GiaBia.ToString("N0") đ</td></tr>
+                    <tr>
+                        <th>@L["Tình trạng"]</th>
+                        <td>
+                            @if (Model.SoLuongCon > 0)
+                            {
+                                <span class="badge bg-success">@L["Còn"] @Model.SoLuongCon/@Model.SoLuong @L["bản"]</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@L["Hết sách"]</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+                <p>@Model.MoTa</p>
+                @if (!laQuanLy)
+                {
+                    <button type="button" class="btn btn-primary btn-them-gio" data-id="@Model.SachId" disabled="@(Model.SoLuongCon == 0)">
+                        <i class="fas fa-cart-plus me-1"></i> @L["Thêm vào giỏ mượn"]
+                    </button>
+                    <a asp-controller="GioMuon" asp-action="Index" class="btn btn-outline-secondary ms-2">@L["Xem giỏ mượn"]</a>
+                }
+                else
+                {
+                    <a asp-area="Admin" asp-controller="Sach" asp-action="Edit" asp-route-id="@Model.SachId" class="btn btn-warning">
+                        <i class="fas fa-pen me-1"></i> @L["Sửa trong trang quản trị"]
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (cungTheLoai.Any())
+{
+    <h5 class="fw-bold mb-3">@L["Sách cùng thể loại"]</h5>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        @foreach (var s in cungTheLoai)
+        {
+            <div class="col"><partial name="_TheSach" model="s" /></div>
+        }
+    </div>
+}

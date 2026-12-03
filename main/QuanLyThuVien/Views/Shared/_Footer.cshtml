@@ -1,0 +1,33 @@
+@{
+    // Đọc cookie "LanTruyCapTruoc" (do HomeController ghi) để hiển thị lần truy cập trước
+    var lanTruoc = Context.Request.Cookies["LanTruyCapTruoc"];
+}
+<footer class="bg-dark text-light pt-4 pb-3 mt-auto">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-5">
+                <h6 class="fw-bold"><i class="fas fa-book-open-reader me-1"></i> @L["Thư viện Sách Việt"]</h6>
+                <p class="small text-secondary mb-0">@L["Hệ thống quản lý thư viện - Bài tập lớn môn Lập trình Web (ASP.NET Core MVC)."]</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">@L["Giờ mở cửa"]</h6>
+                <p class="small text-secondary mb-0">@L["Thứ 2 - Thứ 6: 7h30 - 17h00"]<br />@L["Thứ 7: 8h00 - 11h30"]</p>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-bold">@L["Liên kết"]</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li><a class="link-light" asp-controller="Sach" asp-action="Index">@L["Kho sách"]</a></li>
+                    <li><a class="link-light" href="/swagger" target="_blank">RESTful API (Swagger)</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary" />
+        <div class="d-flex flex-wrap justify-content-between small text-secondary">
+            <span>&copy; @DateTime.Now.Year - @L["Thư viện Sách Việt"]</span>
+            @if (!string.IsNullOrEmpty(lanTruoc))
+            {
+                <span><i class="fas fa-clock"></i> @L["Lần truy cập trước"]: @lanTruoc</span>
+            }
+        </div>
+    </div>
+</footer>

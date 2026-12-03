@@ -1,0 +1,15 @@
+@* Phân trang bằng link GET, giữ lại các tham số lọc hiện tại trên query string *@
+@model (int Page, int TotalPages)
+@if (Model.TotalPages > 1)
+{
+    var query = Context.Request.Query.Where(q => q.Key != "page").ToDictionary(q => q.Key, q => q.Value.ToString());
+    <nav><ul class="pagination pagination-sm justify-content-end mb-0">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            var route = new Dictionary<string, string>(query) { ["page"] = i.ToString() };
+            <li class="page-item @(i == Model.Page ? "active" : "")">
+                <a class="page-link" asp-all-route-data="route">@i</a>
+            </li>
+        }
+    </ul></nav>
+}

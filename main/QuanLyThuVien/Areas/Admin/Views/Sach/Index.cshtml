@@ -1,0 +1,63 @@
+@model SachDanhSachVM
+@{ ViewData["Title"] = "Sách"; }
+<h1 class="h3 mt-2 mb-3">Quản lý sách</h1>
+
+<!-- Bộ lọc: thay đổi là tải lại bảng bằng AJAX (PartialView _BangSach) -->
+<form id="formLoc" method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small mb-1" for="TuKhoa">Từ khóa</label>
+            <input id="TuKhoa" name="TuKhoa" value="@Model.Loc.TuKhoa" class="form-control" placeholder="Mã, tên sách, tác giả" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small mb-1" for="TheLoaiId">Thể loại</label>
+            <select id="TheLoaiId" name="TheLoaiId" class="form-select o-loc" asp-items="ViewBag.TheLoais">
+                <option value="">-- Tất cả --</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small mb-1" for="SapXep">Sắp xếp</label>
+            <select id="SapXep" name="SapXep" class="form-select o-loc">
+                <option value="moi" selected="@(Model.Loc.SapXep == "moi")">Mới nhập</option>
+                <option value="ten" selected="@(Model.Loc.SapXep == "ten")">Tên A-Z</option>
+                <option value="namxb" selected="@(Model.Loc.SapXep == "namxb")">Năm XB</option>
+                <option value="luotmuon" selected="@(Model.Loc.SapXep == "luotmuon")">Lượt mượn</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100" type="submit"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="col-md-2 text-md-end">
+            <a asp-action="Create" class="btn btn-success w-100"><i class="fas fa-plus me-1"></i> Thêm sách</a>
+        </div>
+    </div>
+    <input type="hidden" id="Page" name="Page" value="@Model.KetQua.Page" />
+</form>
+
+<div id="ketQua">
+    <partial name="_BangSach" model="Model" />
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var $form = $('#formLoc');
+            function tai(veTrang1) {
+                if (veTrang1) $('#Page').val(1);
+                $('#ketQua').addClass('dang-tai');
+                $.get('@Url.Action("Index")', $form.serialize(), function (html) {
+                    $('#ketQua').html(html);
+                    history.replaceState(null, '', '?' + $form.serialize());
+                }, 'html').always(function () { $('#ketQua').removeClass('dang-tai'); });
+            }
+            $form.on('submit', function (e) { e.preventDefault(); tai(true); });
+            $('.o-loc').on('change', function () { tai(true); });
+            $('#ketQua').on('click', '.pagination a[data-page]', function (e) {
+                e.preventDefault();
+                if ($(this).parent().hasClass('disabled')) return;
+                $('#Page').val($(this).data('page'));
+                tai(false);
+            });
+        });
+    </script>
+}

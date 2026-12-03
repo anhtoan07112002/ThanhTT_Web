@@ -1,0 +1,44 @@
+flowchart TB
+  K(["👤 Khách"]):::actor
+  DG(["👤 Độc giả<br/><small>(kế thừa Khách)</small>"]):::actor
+  TT(["👤 Thủ thư"]):::actor
+  AD(["👤 Admin<br/><small>(kế thừa Thủ thư)</small>"]):::actor
+  subgraph HT["Hệ thống Quản lý Thư viện"]
+    direction LR
+    subgraph G1[" "]
+      direction TB
+      U1([Xem / tìm kiếm / lọc sách])
+      U2([Xem chi tiết sách])
+      U3([Đăng ký tài khoản])
+      U4([Đăng nhập / Đăng xuất])
+      U5([Đổi ngôn ngữ VI / EN])
+    end
+    subgraph G2[" "]
+      direction TB
+      U6([Quản lý giỏ mượn])
+      U7([Gửi phiếu đăng ký mượn])
+      U8([Xem lịch sử, hủy phiếu chờ duyệt])
+      U9([Cập nhật hồ sơ, đổi mật khẩu])
+    end
+    subgraph G3[" "]
+      direction TB
+      U10([Duyệt / từ chối phiếu mượn])
+      U11([Ghi nhận trả sách, tính phạt])
+      U12([Quản lý sách, upload ảnh bìa])
+      U13([Quản lý thể loại, tác giả, NXB])
+      U14([Xem Dashboard thống kê])
+    end
+    subgraph G4[" "]
+      direction TB
+      U15([Quản lý người dùng, khóa / mở tài khoản])
+    end
+  end
+  K --- U1 & U2 & U3 & U4 & U5
+  DG --- U6 & U7 & U8 & U9
+  TT --- U10 & U11 & U12 & U13 & U14
+  AD --- U15
+  classDef actor fill:#fff,stroke:#333,stroke-width:2px,font-weight:bold
+  style G1 fill:#eef5ff,stroke:#9ab
+  style G2 fill:#fff7e6,stroke:#cb9
+  style G3 fill:#eefaf0,stroke:#9b9
+  style G4 fill:#fdeeee,stroke:#c99

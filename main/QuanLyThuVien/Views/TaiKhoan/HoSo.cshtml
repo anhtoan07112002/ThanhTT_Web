@@ -1,0 +1,43 @@
+@model HoSoVM
+@{
+    ViewData["Title"] = L["Hồ sơ cá nhân"].Value;
+}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-1"><i class="fas fa-id-card text-primary"></i> @L["Hồ sơ cá nhân"]</h4>
+                <p class="text-muted small">@L["Vai trò"]: <strong>@L[(string)ViewBag.VaiTro]</strong> · @L["Ngày tạo"]: @(((DateTime)ViewBag.NgayTao).ToString("dd/MM/yyyy"))</p>
+                <form asp-action="HoSo" method="post">
+                    <div class="mb-3">
+                        <label asp-for="TenDangNhap" class="form-label"></label>
+                        <input asp-for="TenDangNhap" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="HoTen" class="form-label"></label>
+                        <input asp-for="HoTen" class="form-control" />
+                        <span asp-validation-for="HoTen" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="DienThoai" class="form-label"></label>
+                        <input asp-for="DienThoai" class="form-control" />
+                        <span asp-validation-for="DienThoai" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="DiaChi" class="form-label"></label>
+                        <input asp-for="DiaChi" class="form-control" />
+                        <span asp-validation-for="DiaChi" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-1"></i> @L["Lưu"]</button>
+                    <a asp-action="DoiMatKhau" class="btn btn-outline-secondary">@L["Đổi mật khẩu"]</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

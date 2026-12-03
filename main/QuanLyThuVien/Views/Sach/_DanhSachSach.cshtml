@@ -1,0 +1,30 @@
+@model SachDanhSachVM
+@* PartialView: được trả về khi lọc / chuyển trang bằng AJAX *@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted small">
+        @if (!string.IsNullOrEmpty(Model.TenTheLoai))
+        {
+            <span class="badge bg-primary me-1">@Model.TenTheLoai</span>
+        }
+        @L["Tìm thấy"] <strong>@Model.KetQua.TotalItems</strong> @L["đầu sách"]
+        @if (Model.KetQua.TotalItems > 0)
+        {
+            <span>· @L["Trang"] @Model.KetQua.Page/@Model.KetQua.TotalPages</span>
+        }
+    </div>
+</div>
+
+@if (!Model.KetQua.Items.Any())
+{
+    <div class="alert alert-info"><i class="fas fa-circle-info me-1"></i> @L["Không có sách phù hợp với điều kiện tìm kiếm."]</div>
+}
+else
+{
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 mb-4">
+        @foreach (var s in Model.KetQua.Items)
+        {
+            <div class="col"><partial name="_TheSach" model="s" /></div>
+        }
+    </div>
+    <partial name="_PhanTrang" model="(Model.KetQua.Page, Model.KetQua.TotalPages)" />
+}

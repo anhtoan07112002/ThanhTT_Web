@@ -1,0 +1,16 @@
+@model PhieuMuon
+@{
+    var (mau, icon) = Model.TrangThai switch
+    {
+        TrangThaiPhieu.ChoDuyet => ("warning text-dark", "fa-hourglass-half"),
+        TrangThaiPhieu.DangMuon => ("primary", "fa-book-open"),
+        TrangThaiPhieu.DaTra => ("success", "fa-check"),
+        TrangThaiPhieu.TuChoi => ("danger", "fa-ban"),
+        _ => ("secondary", "fa-xmark")
+    };
+}
+<span class="badge bg-@mau"><i class="fas @icon me-1"></i>@L[Model.TrangThai.TenHienThi()]</span>
+@if (Model.QuaHan)
+{
+    <span class="badge bg-danger ms-1">@L["Quá hạn"]</span>
+}

@@ -1,0 +1,26 @@
+@model Sach
+@{ ViewData["Title"] = "Xóa sách"; var coLichSu = Model.ChiTietPhieuMuons.Any(); }
+<h1 class="h3 mt-2 mb-3">Xóa sách</h1>
+<div class="card mb-4" style="max-width:720px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Mã sách</dt><dd class="col-sm-8">@Model.MaSach</dd>
+            <dt class="col-sm-4">Tên sách</dt><dd class="col-sm-8">@Model.TenSach</dd>
+            <dt class="col-sm-4">Tác giả</dt><dd class="col-sm-8">@Model.TacGia?.TenTacGia</dd>
+            <dt class="col-sm-4">Thể loại</dt><dd class="col-sm-8">@Model.TheLoai?.TenTheLoai</dd>
+        </dl>
+        @if (coLichSu)
+        {
+            <div class="alert alert-warning">Sách đã có lịch sử mượn nên không thể xóa (để bảo toàn dữ liệu phiếu mượn).</div>
+        }
+        else
+        {
+            <div class="alert alert-danger">Bạn chắc chắn muốn xóa sách này?</div>
+        }
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="SachId" />
+            <button type="submit" class="btn btn-danger" disabled="@coLichSu"><i class="fas fa-trash me-1"></i> Xóa</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>

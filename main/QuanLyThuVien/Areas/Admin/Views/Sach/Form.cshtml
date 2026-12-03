@@ -1,0 +1,89 @@
+@model SachFormVM
+@{ var laSua = Model.Sach.SachId > 0; ViewData["Title"] = laSua ? "Sửa sách" : "Thêm sách"; }
+<h1 class="h3 mt-2 mb-3">@ViewData["Title"]</h1>
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="@(laSua ? "Edit" : "Create")" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+            <input type="hidden" asp-for="Sach.SachId" />
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label asp-for="Sach.MaSach" class="form-label"></label>
+                    <input asp-for="Sach.MaSach" class="form-control" />
+                    <span asp-validation-for="Sach.MaSach" class="text-danger small"></span>
+                </div>
+                <div class="col-md-10">
+                    <label asp-for="Sach.TenSach" class="form-label"></label>
+                    <input asp-for="Sach.TenSach" class="form-control" />
+                    <span asp-validation-for="Sach.TenSach" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Sach.TheLoaiId" class="form-label"></label>
+                    <select asp-for="Sach.TheLoaiId" asp-items="ViewBag.TheLoais" class="form-select"><option value="">-- Chọn --</option></select>
+                    <span asp-validation-for="Sach.TheLoaiId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Sach.TacGiaId" class="form-label"></label>
+                    <select asp-for="Sach.TacGiaId" asp-items="ViewBag.TacGias" class="form-select"><option value="">-- Chọn --</option></select>
+                    <span asp-validation-for="Sach.TacGiaId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Sach.NhaXuatBanId" class="form-label"></label>
+                    <select asp-for="Sach.NhaXuatBanId" asp-items="ViewBag.NhaXuatBans" class="form-select"><option value="">-- Chọn --</option></select>
+                    <span asp-validation-for="Sach.NhaXuatBanId" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Sach.NamXuatBan" class="form-label"></label>
+                    <input asp-for="Sach.NamXuatBan" class="form-control" />
+                    <span asp-validation-for="Sach.NamXuatBan" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Sach.SoTrang" class="form-label"></label>
+                    <input asp-for="Sach.SoTrang" class="form-control" />
+                    <span asp-validation-for="Sach.SoTrang" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Sach.GiaBia" class="form-label"></label>
+                    <input asp-for="Sach.GiaBia" class="form-control" type="number" step="1000" />
+                    <span asp-validation-for="Sach.GiaBia" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Sach.SoLuong" class="form-label"></label>
+                    <input asp-for="Sach.SoLuong" class="form-control" />
+                    <span asp-validation-for="Sach.SoLuong" class="text-danger small"></span>
+                    @if (laSua) { <div class="form-text">Đang còn @Model.Sach.SoLuongCon bản trong kho.</div> }
+                </div>
+                <div class="col-md-8">
+                    <label asp-for="Sach.MoTa" class="form-label"></label>
+                    <textarea asp-for="Sach.MoTa" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Sach.MoTa" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="FileAnhBia" class="form-label"></label>
+                    <input asp-for="FileAnhBia" type="file" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+                    <span asp-validation-for="FileAnhBia" class="text-danger small"></span>
+                    <div class="mt-2">
+                        <img id="xemTruoc" src="@Model.Sach.AnhBia" class="img-thumbnail @(string.IsNullOrEmpty(Model.Sach.AnhBia) ? "d-none" : "")" style="max-height:160px" alt="Ảnh bìa" />
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk me-1"></i> Lưu</button>
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Xem trước ảnh bìa trước khi upload (jQuery + FileReader)
+        $('#FileAnhBia').on('change', function () {
+            var f = this.files[0];
+            if (!f || !$(this).valid()) return;
+            var reader = new FileReader();
+            reader.onload = function (e) { $('#xemTruoc').attr('src', e.target.result).removeClass('d-none'); };
+            reader.readAsDataURL(f);
+        });
+    </script>
+}

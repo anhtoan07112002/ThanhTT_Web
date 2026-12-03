@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>@ViewData["Title"] - @L["Quản trị thư viện"]</title>
+    <!-- Template SB Admin (Start Bootstrap) -->
+    <link href="~/admin/css/styles.css" rel="stylesheet" />
+    <link href="~/admin/css/admin.css" rel="stylesheet" asp-append-version="true" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+<body class="sb-nav-fixed">
+    <!-- Begin Top nav -->
+    <partial name="_AdminTopNav" />
+    <!-- End Top nav -->
+    <div id="layoutSidenav">
+        <!-- Begin Left menu (ViewComponent, hiển thị theo vai trò) -->
+        @await Component.InvokeAsync("AdminMenu")
+        <!-- End Left menu -->
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4 py-3">
+                    <partial name="_ThongBao" />
+                    @RenderBody()
+                </div>
+            </main>
+            <partial name="_AdminFooter" />
+        </div>
+    </div>
+
+    <form id="__AjaxAntiForgeryForm" method="post" class="d-none">@Html.AntiForgeryToken()</form>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="ajaxToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="ajaxToastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin/js/scripts.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

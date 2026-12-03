@@ -1,0 +1,14 @@
+@model List<QuanLyThuVien.ViewComponents.DanhMucItem>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">@L["Thể loại"]</a>
+    <ul class="dropdown-menu">
+        @foreach (var tl in Model)
+        {
+            <li>
+                <a class="dropdown-item d-flex justify-content-between" asp-controller="Sach" asp-action="Index" asp-route-TheLoaiId="@tl.Id">
+                    <span>@tl.Ten</span><span class="badge bg-light text-dark ms-3">@tl.SoSach</span>
+                </a>
+            </li>
+        }
+    </ul>
+</li>

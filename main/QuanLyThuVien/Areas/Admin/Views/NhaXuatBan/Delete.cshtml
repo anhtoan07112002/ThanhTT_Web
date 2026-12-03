@@ -1,0 +1,25 @@
+@model NhaXuatBan
+@{ ViewData["Title"] = "Xóa nhà xuất bản"; }
+<h1 class="h3 mt-2 mb-3">Xóa nhà xuất bản</h1>
+<div class="card mb-4" style="max-width:640px">
+    <div class="card-body">
+        <dl class="row mb-3">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.TenNhaXuatBan)</dt><dd class="col-sm-8">@Model.TenNhaXuatBan</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DiaChi)</dt><dd class="col-sm-8">@Model.DiaChi</dd>
+            <dt class="col-sm-4">Số đầu sách</dt><dd class="col-sm-8">@Model.Sachs.Count</dd>
+        </dl>
+        @if (Model.Sachs.Any())
+        {
+            <div class="alert alert-warning">Nhà xuất bản đang có sách nên không thể xóa.</div>
+        }
+        else
+        {
+            <div class="alert alert-danger">Bạn chắc chắn muốn xóa nhà xuất bản này?</div>
+        }
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="NhaXuatBanId" />
+            <button type="submit" class="btn btn-danger" disabled="@Model.Sachs.Any()"><i class="fas fa-trash me-1"></i> Xóa</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>

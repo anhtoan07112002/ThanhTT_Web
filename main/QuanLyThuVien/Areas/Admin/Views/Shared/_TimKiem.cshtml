@@ -1,0 +1,9 @@
+@* Ô tìm kiếm + nút thêm mới dùng chung cho các trang danh mục *@
+@model (string? TuKhoa, string NhanThem)
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input name="tuKhoa" value="@Model.TuKhoa" class="form-control" placeholder="Tìm kiếm..." />
+        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+    </form>
+    <a asp-action="Create" class="btn btn-success"><i class="fas fa-plus me-1"></i> @Model.NhanThem</a>
+</div>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Arial,sans-serif;background:#fff}
+#uc{position:relative;width:1100px;height:740px}
+.sys{position:absolute;left:230px;top:20px;width:640px;height:700px;border:2px solid #333;background:#fcfcf4}
+.sys b{position:absolute;top:8px;width:100%;text-align:center;font-size:17px}
+.uc{position:absolute;width:280px;height:50px;border:2px solid #4a4ab0;border-radius:50%;background:#eef;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:0 10px;box-sizing:border-box}
+.act{position:absolute;width:130px;text-align:center;font-weight:bold;font-size:15px}
+.act svg{display:block;margin:0 auto 4px}
+svg#lines{position:absolute;left:0;top:0;z-index:2}
+.uc{z-index:3}
+.note{position:absolute;font-size:12px;color:#555;font-style:italic}
+</style></head><body><div id="uc">
+<svg id="lines" width="1100" height="880"></svg>
+<div class="sys"><b>Hệ thống Quản lý Thư viện</b></div>
+<!-- cột trái: Khách, Độc giả -->
+<div class="uc" id="u1" style="left:250px;top:60px">Xem / tìm kiếm / lọc sách</div>
+<div class="uc" id="u2" style="left:250px;top:125px">Xem chi tiết sách</div>
+<div class="uc" id="u3" style="left:250px;top:190px">Đăng ký tài khoản</div>
+<div class="uc" id="u4" style="left:250px;top:255px">Đăng nhập / Đăng xuất</div>
+<div class="uc" id="u5" style="left:250px;top:320px">Đổi ngôn ngữ VI / EN</div>
+<div class="uc" id="u6" style="left:250px;top:470px">Quản lý giỏ mượn (AJAX)</div>
+<div class="uc" id="u7" style="left:250px;top:535px">Gửi phiếu đăng ký mượn</div>
+<div class="uc" id="u8" style="left:250px;top:600px">Xem lịch sử, hủy phiếu chờ duyệt</div>
+<div class="uc" id="u9" style="left:250px;top:665px">Cập nhật hồ sơ, đổi mật khẩu</div>
+<!-- cột phải: Thủ thư, Admin -->
+<div class="uc" id="u10" style="left:570px;top:90px">Duyệt / từ chối phiếu mượn</div>
+<div class="uc" id="u11" style="left:570px;top:155px">Ghi nhận trả sách, tính phạt</div>
+<div class="uc" id="u12" style="left:570px;top:220px">Quản lý sách, upload ảnh bìa</div>
+<div class="uc" id="u13" style="left:570px;top:285px">Quản lý thể loại, tác giả, NXB</div>
+<div class="uc" id="u14" style="left:570px;top:350px">Xem Dashboard thống kê</div>
+<div class="uc" id="u15" style="left:570px;top:620px">Quản lý người dùng, khóa / mở TK</div>
+<div class="uc" id="u16" style="left:570px;top:415px">Gọi RESTful API (/api/*)</div>
+<!-- actor -->
+<div class="act" id="aK" style="left:40px;top:150px"></div>
+<div class="act" id="aD" style="left:40px;top:520px"></div>
+<div class="act" id="aT" style="left:940px;top:180px"></div>
+<div class="act" id="aA" style="left:940px;top:600px"></div>
+<span class="note" style="left:112px;top:400px;width:110px">Độc giả kế thừa Khách</span>
+<span class="note" style="left:1012px;top:430px;width:85px">Admin kế thừa Thủ thư</span>
+<span class="note" style="left:540px;top:440px;z-index:4;writing-mode:vertical-rl">«include»</span>
+</div>
+<script>
+const stick='<svg width="40" height="70" viewBox="0 0 40 70" fill="none" stroke="#222" stroke-width="2.5"><circle cx="20" cy="10" r="8"/><line x1="20" y1="18" x2="20" y2="44"/><line x1="4" y1="28" x2="36" y2="28"/><line x1="20" y1="44" x2="6" y2="66"/><line x1="20" y1="44" x2="34" y2="66"/></svg>';
+const names={aK:'Khách',aD:'Độc giả',aT:'Thủ thư',aA:'Admin'};
+for(const k in names) document.getElementById(k).innerHTML=stick+names[k];
+const box=id=>{const e=document.getElementById(id);return {x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}};
+const svg=document.getElementById('lines');
+function line(x1,y1,x2,y2,dash,arrow){svg.insertAdjacentHTML('beforeend',`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#333" stroke-width="1.5" ${dash?'stroke-dasharray="6 4"':''} ${arrow?'marker-end="url(#'+arrow+')"':''}/>`)}
+svg.innerHTML='<defs><marker id="tri" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fff" stroke="#333"/></marker><marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333"/></marker></defs>';
+const link=(a,u,left)=>{const A=box(a),U=box(u);line(left?A.x+A.w/2+22:A.x+A.w/2-22,A.y+40,left?U.x:U.x+U.w,U.y+U.h/2)};
+['u1','u2','u3','u4','u5'].forEach(u=>link('aK',u,true));
+['u6','u7','u8','u9'].forEach(u=>link('aD',u,true));
+['u10','u11','u12','u13','u14','u16'].forEach(u=>link('aT',u,false));
+['u15'].forEach(u=>link('aA',u,false));
+// kế thừa (generalization): mũi tên tam giác rỗng
+let D=box('aD'),K=box('aK');line(D.x+D.w/2,D.y,K.x+K.w/2,K.y+95,false,'tri');
+let A=box('aA'),T=box('aT');line(A.x+A.w/2,A.y,T.x+T.w/2,T.y+95,false,'tri');
+// include: Gửi phiếu -> Đăng nhập
+let u7=box('u7'),u4=box('u4');svg.insertAdjacentHTML('beforeend',`<path d="M${u7.x+u7.w},${u7.y+u7.h/2} C${u7.x+u7.w+40},${u7.y+u7.h/2} ${u4.x+u4.w+40},${u4.y+u4.h/2} ${u4.x+u4.w},${u4.y+u4.h/2}" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/>`);
+</script></body></html>

@@ -1,0 +1,9 @@
+@{
+    int code = ViewBag.Code;
+    ViewData["Title"] = code.ToString();
+}
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-primary">@code</div>
+    <h4 class="mb-3">@(code == 404 ? L["Không tìm thấy trang hoặc dữ liệu bạn yêu cầu."] : L["Đã có lỗi xảy ra."])</h4>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">@L["Về trang chủ"]</a>
+</div>

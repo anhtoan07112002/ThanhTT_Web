@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Bạn chắc chắn muốn hủy phiếu này?" xml:space="preserve"><value>Are you sure you want to cancel this request?</value></data>
+  <data name="Bạn phải đồng ý với nội quy thư viện" xml:space="preserve"><value>You must agree to the library rules</value></data>
+  <data name="Chi tiết" xml:space="preserve"><value>Details</value></data>
+  <data name="Chào mừng đến Thư viện Sách Việt" xml:space="preserve"><value>Welcome to Sach Viet Library</value></data>
+  <data name="Chưa có phiếu mượn nào." xml:space="preserve"><value>You have no borrowing requests yet.</value></data>
+  <data name="Chưa có tài khoản?" xml:space="preserve"><value>Don't have an account?</value></data>
+  <data name="Chỉ hiện sách còn" xml:space="preserve"><value>Only available books</value></data>
+  <data name="Chờ duyệt" xml:space="preserve"><value>Pending</value></data>
+  <data name="Còn" xml:space="preserve"><value>Available</value></data>
+  <data name="Danh mục" xml:space="preserve"><value>Catalog</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Email đã được sử dụng" xml:space="preserve"><value>This email is already in use</value></data>
+  <data name="Ghi chú" xml:space="preserve"><value>Note</value></data>
+  <data name="Ghi chú cho thủ thư" xml:space="preserve"><value>Note for the librarian</value></data>
+  <data name="Ghi nhớ đăng nhập" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Giá bìa" xml:space="preserve"><value>Cover price</value></data>
+  <data name="Giỏ mượn" xml:space="preserve"><value>Borrow cart</value></data>
+  <data name="Giỏ mượn đang trống." xml:space="preserve"><value>Your borrow cart is empty.</value></data>
+  <data name="Giờ mở cửa" xml:space="preserve"><value>Opening hours</value></data>
+  <data name="Gửi phiếu đăng ký mượn" xml:space="preserve"><value>Submit borrow request</value></data>
+  <data name="Hạn trả" xml:space="preserve"><value>Due date</value></data>
+  <data name="Hết sách" xml:space="preserve"><value>Out of stock</value></data>
+  <data name="Hệ thống" xml:space="preserve"><value>System</value></data>
+  <data name="Hệ thống quản lý thư viện - Bài tập lớn môn Lập trình Web (ASP.NET Core MVC)." xml:space="preserve"><value>Library management system - Web Programming course project (ASP.NET Core MVC).</value></data>
+  <data name="Họ tên" xml:space="preserve"><value>Full name</value></data>
+  <data name="Hồ sơ cá nhân" xml:space="preserve"><value>My profile</value></data>
+  <data name="Hủy phiếu" xml:space="preserve"><value>Cancel request</value></data>
+  <data name="Kho sách" xml:space="preserve"><value>Books</value></data>
+  <data name="Không có quyền truy cập" xml:space="preserve"><value>Access denied</value></data>
+  <data name="Không có sách phù hợp với điều kiện tìm kiếm." xml:space="preserve"><value>No books match your search.</value></data>
+  <data name="Không tìm thấy trang hoặc dữ liệu bạn yêu cầu." xml:space="preserve"><value>The page or data you requested was not found.</value></data>
+  <data name="Liên kết" xml:space="preserve"><value>Links</value></data>
+  <data name="Lưu" xml:space="preserve"><value>Save</value></data>
+  <data name="Lần truy cập trước" xml:space="preserve"><value>Last visit</value></data>
+  <data name="Lịch sử mượn" xml:space="preserve"><value>Borrowing history</value></data>
+  <data name="Mã phiếu" xml:space="preserve"><value>Request code</value></data>
+  <data name="Mã sách" xml:space="preserve"><value>Book code</value></data>
+  <data name="Mượn nhiều nhất" xml:space="preserve"><value>Most borrowed</value></data>
+  <data name="Mượn trả" xml:space="preserve"><value>Loans</value></data>
+  <data name="Mật khẩu" xml:space="preserve"><value>Password</value></data>
+  <data name="Mật khẩu hiện tại" xml:space="preserve"><value>Current password</value></data>
+  <data name="Mật khẩu mới" xml:space="preserve"><value>New password</value></data>
+  <data name="Mật khẩu nhập lại không khớp" xml:space="preserve"><value>Passwords do not match</value></data>
+  <data name="Mỗi đầu sách được mượn tối đa" xml:space="preserve"><value>Each title can be borrowed up to</value></data>
+  <data name="Mỗi độc giả được giữ tối đa" xml:space="preserve"><value>Each reader can hold up to</value></data>
+  <data name="Mới nhập" xml:space="preserve"><value>Newest</value></data>
+  <data name="Ngày mượn" xml:space="preserve"><value>Borrow date</value></data>
+  <data name="Ngày trả" xml:space="preserve"><value>Return date</value></data>
+  <data name="Ngày tạo" xml:space="preserve"><value>Created on</value></data>
+  <data name="Ngày đăng ký" xml:space="preserve"><value>Request date</value></data>
+  <data name="Người dùng" xml:space="preserve"><value>Users</value></data>
+  <data name="Nhà xuất bản" xml:space="preserve"><value>Publisher</value></data>
+  <data name="Nhập lại mật khẩu" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Nhập lại mật khẩu mới" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Nhập tên sách hoặc tác giả..." xml:space="preserve"><value>Enter a book title or author...</value></data>
+  <data name="Năm xuất bản" xml:space="preserve"><value>Publication year</value></data>
+  <data name="Năm xuất bản mới nhất" xml:space="preserve"><value>Latest publication year</value></data>
+  <data name="Nội quy" xml:space="preserve"><value>Rules</value></data>
+  <data name="Nội quy thư viện" xml:space="preserve"><value>Library rules</value></data>
+  <data name="Phiếu mượn" xml:space="preserve"><value>Borrow request</value></data>
+  <data name="Phiếu đang chờ duyệt có thể được độc giả tự hủy." xml:space="preserve"><value>Pending requests can be cancelled by the reader.</value></data>
+  <data name="Quá hạn" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Quản trị thư viện" xml:space="preserve"><value>Library administration</value></data>
+  <data name="Quản trị viên" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Sách" xml:space="preserve"><value>Books</value></data>
+  <data name="Sách bạn đã xem gần đây" xml:space="preserve"><value>Recently viewed books</value></data>
+  <data name="Sách cùng thể loại" xml:space="preserve"><value>Books in the same category</value></data>
+  <data name="Sách mới nhập" xml:space="preserve"><value>New arrivals</value></data>
+  <data name="Sắp xếp" xml:space="preserve"><value>Sort by</value></data>
+  <data name="Số lượng" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Số trang" xml:space="preserve"><value>Pages</value></data>
+  <data name="Sửa trong trang quản trị" xml:space="preserve"><value>Edit in admin panel</value></data>
+  <data name="Thêm vào giỏ mượn" xml:space="preserve"><value>Add to borrow cart</value></data>
+  <data name="Thư viện Sách Việt" xml:space="preserve"><value>Sach Viet Library</value></data>
+  <data name="Thể loại" xml:space="preserve"><value>Categories</value></data>
+  <data name="Thời hạn mượn" xml:space="preserve"><value>Loan period</value></data>
+  <data name="Thời hạn mượn là" xml:space="preserve"><value>The loan period is</value></data>
+  <data name="Thủ thư" xml:space="preserve"><value>Librarian</value></data>
+  <data name="Thủ thư xử lý" xml:space="preserve"><value>Handled by</value></data>
+  <data name="Thứ 2 - Thứ 6: 7h30 - 17h00" xml:space="preserve"><value>Mon - Fri: 7:30 AM - 5:00 PM</value></data>
+  <data name="Thứ 7: 8h00 - 11h30" xml:space="preserve"><value>Sat: 8:00 AM - 11:30 AM</value></data>
+  <data name="Tiền phạt" xml:space="preserve"><value>Fine</value></data>
+  <data name="Tra cứu hàng trăm đầu sách, đăng ký mượn trực tuyến và theo dõi lịch sử mượn trả mọi lúc." xml:space="preserve"><value>Search hundreds of titles, request loans online and track your borrowing history anytime.</value></data>
+  <data name="Trang" xml:space="preserve"><value>Page</value></data>
+  <data name="Trang chủ" xml:space="preserve"><value>Home</value></data>
+  <data name="Trang quản trị" xml:space="preserve"><value>Admin panel</value></data>
+  <data name="Trạng thái" xml:space="preserve"><value>Status</value></data>
+  <data name="Trả sách trễ hạn bị phạt" xml:space="preserve"><value>Late returns are fined</value></data>
+  <data name="Trả trễ phạt" xml:space="preserve"><value>Late fine</value></data>
+  <data name="Tài khoản của bạn không được phép truy cập chức năng này." xml:space="preserve"><value>Your account is not allowed to access this function.</value></data>
+  <data name="Tài khoản dùng thử" xml:space="preserve"><value>Demo accounts</value></data>
+  <data name="Tác giả" xml:space="preserve"><value>Author</value></data>
+  <data name="Tên A-Z" xml:space="preserve"><value>Title A-Z</value></data>
+  <data name="Tên sách" xml:space="preserve"><value>Title</value></data>
+  <data name="Tên sách, mã, tác giả" xml:space="preserve"><value>Title, code, author</value></data>
+  <data name="Tên đăng nhập" xml:space="preserve"><value>Username</value></data>
+  <data name="Tên đăng nhập hoặc mật khẩu không đúng." xml:space="preserve"><value>Incorrect username or password.</value></data>
+  <data name="Tên đăng nhập đã được sử dụng" xml:space="preserve"><value>This username is already taken</value></data>
+  <data name="Tìm sách để mượn" xml:space="preserve"><value>Find books to borrow</value></data>
+  <data name="Tìm sách, tác giả..." xml:space="preserve"><value>Search books, authors...</value></data>
+  <data name="Tìm sách..." xml:space="preserve"><value>Search books...</value></data>
+  <data name="Tìm thấy" xml:space="preserve"><value>Found</value></data>
+  <data name="Tình trạng" xml:space="preserve"><value>Availability</value></data>
+  <data name="Tóm tắt" xml:space="preserve"><value>Summary</value></data>
+  <data name="Tôi đồng ý với nội quy thư viện" xml:space="preserve"><value>I agree to the library rules</value></data>
+  <data name="Tất cả" xml:space="preserve"><value>All</value></data>
+  <data name="Tổng quan" xml:space="preserve"><value>Overview</value></data>
+  <data name="Tổng số cuốn" xml:space="preserve"><value>Total books</value></data>
+  <data name="Từ chối" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Từ khóa" xml:space="preserve"><value>Keyword</value></data>
+  <data name="Vai trò" xml:space="preserve"><value>Role</value></data>
+  <data name="Vui lòng nhập {0}" xml:space="preserve"><value>Please enter {0}</value></data>
+  <data name="Về trang chủ" xml:space="preserve"><value>Back to home</value></data>
+  <data name="Về trang độc giả" xml:space="preserve"><value>Back to reader site</value></data>
+  <data name="Xem giỏ mượn" xml:space="preserve"><value>View borrow cart</value></data>
+  <data name="Xem tất cả" xml:space="preserve"><value>View all</value></data>
+  <data name="Xóa" xml:space="preserve"><value>Remove</value></data>
+  <data name="bản" xml:space="preserve"><value>copies</value></data>
+  <data name="bản trong một phiếu." xml:space="preserve"><value>copies per request.</value></data>
+  <data name="cho mỗi cuốn mỗi ngày." xml:space="preserve"><value>per book per day.</value></data>
+  <data name="cuốn" xml:space="preserve"><value>book</value></data>
+  <data name="cuốn cùng lúc (tính cả phiếu đang chờ duyệt)." xml:space="preserve"><value>books at a time (including pending requests).</value></data>
+  <data name="ngày" xml:space="preserve"><value>day</value></data>
+  <data name="ngày kể từ khi thủ thư duyệt phiếu." xml:space="preserve"><value>days from when the librarian approves the request.</value></data>
+  <data name="ngày kể từ khi thủ thư duyệt." xml:space="preserve"><value>days from librarian approval.</value></data>
+  <data name="xem nội quy" xml:space="preserve"><value>see rules</value></data>
+  <data name="{0} chỉ gồm chữ không dấu, số và dấu gạch dưới" xml:space="preserve"><value>{0} may only contain letters, digits and underscores</value></data>
+  <data name="{0} không đúng định dạng" xml:space="preserve"><value>{0} is not valid</value></data>
+  <data name="{0} phải bắt đầu bằng 0 và có 10-11 chữ số" xml:space="preserve"><value>{0} must start with 0 and have 10-11 digits</value></data>
+  <data name="{0} phải từ {2} đến {1} ký tự" xml:space="preserve"><value>{0} must be between {2} and {1} characters</value></data>
+  <data name="{0} tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (!@#$%^&amp;*)" xml:space="preserve"><value>{0} needs at least 6 characters including upper case, lower case, a digit and a special character (!@#$%^&amp;*)</value></data>
+  <data name="Đang mượn" xml:space="preserve"><value>Borrowing</value></data>
+  <data name="Điện thoại" xml:space="preserve"><value>Phone</value></data>
+  <data name="Đã có lỗi xảy ra." xml:space="preserve"><value>An error has occurred.</value></data>
+  <data name="Đã hủy" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Đã trả" xml:space="preserve"><value>Returned</value></data>
+  <data name="Đăng ký" xml:space="preserve"><value>Sign up</value></data>
+  <data name="Đăng ký độc giả" xml:space="preserve"><value>Reader registration</value></data>
+  <data name="Đăng nhập" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Đăng nhập với vai trò" xml:space="preserve"><value>Signed in as</value></data>
+  <data name="Đăng nhập để gửi phiếu mượn" xml:space="preserve"><value>Sign in to submit the request</value></data>
+  <data name="Đăng xuất" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Được mượn nhiều" xml:space="preserve"><value>Most borrowed</value></data>
+  <data name="Đầu sách" xml:space="preserve"><value>Titles</value></data>
+  <data name="Địa chỉ" xml:space="preserve"><value>Address</value></data>
+  <data name="Đổi mật khẩu" xml:space="preserve"><value>Change password</value></data>
+  <data name="Độc giả" xml:space="preserve"><value>Readers</value></data>
+  <data name="Độc giả có phiếu quá hạn không được đăng ký mượn thêm cho tới khi trả sách." xml:space="preserve"><value>Readers with overdue loans cannot borrow more until the books are returned.</value></data>
+  <data name="Độc giả đăng ký tài khoản trực tuyến và giữ bí mật mật khẩu của mình." xml:space="preserve"><value>Readers register online and must keep their password secret.</value></data>
+  <data name="đầu sách" xml:space="preserve"><value>titles</value></data>
+  <data name="Bộ lọc" xml:space="preserve"><value>Filters</value></data>
+</root>

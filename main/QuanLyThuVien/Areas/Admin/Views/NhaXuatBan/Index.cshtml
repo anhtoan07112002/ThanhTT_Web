@@ -1,0 +1,32 @@
+@model PagedList<NhaXuatBan>
+@{ ViewData["Title"] = "Nhà xuất bản"; }
+<h1 class="h3 mt-2 mb-3">Quản lý nhà xuất bản</h1>
+<partial name="_TimKiem" model='((string?)ViewBag.TuKhoa, "Thêm nhà xuất bản")' />
+<div class="card mb-4">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark"><tr><th>#</th><th>Tên nhà xuất bản</th><th>Địa chỉ</th><th>Điện thoại</th><th>Email</th><th class="text-center">Số đầu sách</th><th class="text-end">Chức năng</th></tr></thead>
+            <tbody>
+                @foreach (var n in Model.Items)
+                {
+                    <tr>
+                        <td>@n.NhaXuatBanId</td>
+                        <td class="fw-semibold">@n.TenNhaXuatBan</td>
+                        <td>@n.DiaChi</td>
+                        <td>@n.DienThoai</td>
+                        <td>@n.Email</td>
+                        <td class="text-center">@n.Sachs.Count</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@n.NhaXuatBanId" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i></a>
+                            <a asp-action="Delete" asp-route-id="@n.NhaXuatBanId" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.TotalItems</span>
+        <partial name="_PhanTrangLink" model="(Model.Page, Model.TotalPages)" />
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@model Sach
+@{ ViewData["Title"] = Model.TenSach; }
+<h1 class="h3 mt-2 mb-3">Chi tiết sách</h1>
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                @if (string.IsNullOrEmpty(Model.AnhBia)) { <div class="thumb-bia-trong w-100" style="height:240px"><i class="fas fa-book fa-3x"></i></div> }
+                else { <img src="@Model.AnhBia" class="img-fluid rounded" alt="" /> }
+            </div>
+            <div class="col-md-9">
+                <dl class="row">
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.MaSach)</dt><dd class="col-sm-9">@Model.MaSach</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TenSach)</dt><dd class="col-sm-9 fw-semibold">@Model.TenSach</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TacGiaId)</dt><dd class="col-sm-9">@Model.TacGia?.TenTacGia</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TheLoaiId)</dt><dd class="col-sm-9">@Model.TheLoai?.TenTheLoai</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NhaXuatBanId)</dt><dd class="col-sm-9">@Model.NhaXuatBan?.TenNhaXuatBan</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NamXuatBan)</dt><dd class="col-sm-9">@Model.NamXuatBan</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.SoTrang)</dt><dd class="col-sm-9">@Model.SoTrang</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.GiaBia)</dt><dd class="col-sm-9">@Html.DisplayFor(m => m.GiaBia) đ</dd>
+                    <dt class="col-sm-3">Số bản còn / tổng</dt><dd class="col-sm-9">@Model.SoLuongCon / @Model.SoLuong</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NgayNhap)</dt><dd class="col-sm-9">@Html.DisplayFor(m => m.NgayNhap)</dd>
+                    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.MoTa)</dt><dd class="col-sm-9">@Model.MoTa</dd>
+                </dl>
+                <a asp-action="Edit" asp-route-id="@Model.SachId" class="btn btn-warning"><i class="fas fa-pen me-1"></i> Sửa</a>
+                <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-header"><i class="fas fa-clock-rotate-left me-1"></i> Lịch sử mượn của sách</div>
+    <div class="card-body p-0">
+        <table class="table table-sm mb-0">
+            <thead class="table-light"><tr><th>Mã phiếu</th><th>Độc giả</th><th>Ngày đăng ký</th><th>Số lượng</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+                @foreach (var c in Model.ChiTietPhieuMuons.OrderByDescending(c => c.PhieuMuon!.NgayDangKy))
+                {
+                    <tr>
+                        <td><a asp-controller="PhieuMuon" asp-action="ChiTiet" asp-route-id="@c.PhieuMuonId">@c.PhieuMuon!.MaPhieu</a></td>
+                        <td>@c.PhieuMuon!.DocGia?.HoTen</td>
+                        <td>@c.PhieuMuon.NgayDangKy.ToString("dd/MM/yyyy")</td>
+                        <td>@c.SoLuong</td>
+                        <td><partial name="_TrangThaiPhieu" model="c.PhieuMuon" /></td>
+                    </tr>
+                }
+                @if (!Model.ChiTietPhieuMuons.Any()) { <tr><td colspan="5" class="text-muted text-center py-3">Chưa có lượt mượn.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+</div>

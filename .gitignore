@@ -1,0 +1,16 @@
+docs
+.claude
+
+# IDE
+.idea/
+.vs/
+*.user
+
+# Build .NET
+bin/
+obj/
+
+# Bộ cài APEX (~1.2 GB) – tải từ oracle.com và giải nén vào BTL_Oracle/docker/apex_dist/
+BTL_Oracle/docker/apex_dist/
+
+node_modules/

@@ -1,0 +1,16 @@
+@model Sach
+@* Ảnh bìa sách: dùng ảnh đã upload, nếu chưa có thì vẽ bìa bằng CSS (màu theo thể loại) *@
+@{
+    var lop = ViewData["Lop"] as string ?? "";
+}
+@if (!string.IsNullOrEmpty(Model.AnhBia))
+{
+    <img src="@Model.AnhBia" alt="@Model.TenSach" class="book-cover @lop" loading="lazy" />
+}
+else
+{
+    <div class="book-cover-placeholder cover-@(Model.TheLoaiId % 7) @lop">
+        <span>@Model.TenSach</span>
+        <small>@Model.TacGia?.TenTacGia</small>
+    </div>
+}

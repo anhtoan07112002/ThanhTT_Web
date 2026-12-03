@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# 05. QUẢN LÝ INSTANCE: các chế độ STARTUP / SHUTDOWN, READ ONLY, RESTRICTED SESSION
+# Chạy trên máy host: bash 05_instance.sh  (thực thi sqlplus / as sysdba trong container)
+C=oracle-thuvien
+sql() { echo "SQL> $1"; docker exec -i $C bash -c "sqlplus -s / as sysdba" <<SQL
+SET LINESIZE 150 PAGESIZE 50 FEEDBACK ON
+COLUMN INSTANCE_NAME FORMAT A10
+COLUMN STATUS FORMAT A12
+COLUMN NAME FORMAT A10
+COLUMN OPEN_MODE FORMAT A12
+COLUMN LOGINS FORMAT A12
+$1
+SQL
+echo; }
+TT="SELECT INSTANCE_NAME, STATUS, LOGINS, DATABASE_STATUS FROM V\$INSTANCE;"
+
+echo "===== 1. Trạng thái hiện tại"
+sql "$TT
+SELECT NAME, OPEN_MODE, LOG_MODE FROM V\$DATABASE;
+SELECT NAME, OPEN_MODE, RESTRICTED FROM V\$PDBS;"
+
+echo "===== 2. SHUTDOWN IMMEDIATE"
+sql "SHUTDOWN IMMEDIATE"
+
+echo "===== 3. STARTUP NOMOUNT (chỉ khởi động instance, đọc spfile)"
+sql "STARTUP NOMOUNT
+$TT"
+
+echo "===== 4. ALTER DATABASE MOUNT (đọc control file)"
+sql "ALTER DATABASE MOUNT;
+$TT
+SELECT NAME, OPEN_MODE FROM V\$DATABASE;"
+
+echo "===== 5. ALTER DATABASE OPEN (mở datafile, redo log)"
+sql "ALTER DATABASE OPEN;
+$TT"
+
+echo "===== 6. SHUTDOWN TRANSACTIONAL rồi STARTUP RESTRICT (chỉ user có quyền RESTRICTED SESSION)"
+sql "SHUTDOWN TRANSACTIONAL
+STARTUP RESTRICT
+$TT"
+echo "--- User THUVIEN (không có RESTRICTED SESSION) cố đăng nhập:"
+docker exec -i $C bash -c "sqlplus -s -L THUVIEN/ThuVien2026@//localhost:1521/FREEPDB1 <<< 'select 1 from dual;'" | head -4; echo
+sql "ALTER SYSTEM DISABLE RESTRICTED SESSION;
+$TT"
+
+echo "===== 7. Mở CSDL ở chế độ READ ONLY (CDB)"
+sql "SHUTDOWN IMMEDIATE
+STARTUP MOUNT
+ALTER DATABASE OPEN READ ONLY;
+SELECT NAME, OPEN_MODE FROM V\$DATABASE;"
+
+echo "===== 8. Mở PDB FREEPDB1 ở chế độ READ ONLY, thử ghi dữ liệu"
+sql "SHUTDOWN IMMEDIATE
+STARTUP
+ALTER PLUGGABLE DATABASE FREEPDB1 CLOSE IMMEDIATE;
+ALTER PLUGGABLE DATABASE FREEPDB1 OPEN READ ONLY;
+SELECT NAME, OPEN_MODE FROM V\$PDBS;"
+echo "--- Thử UPDATE khi PDB đang READ ONLY:"
+docker exec -i $C bash -c "sqlplus -s THUVIEN/ThuVien2026@//localhost:1521/FREEPDB1 <<< \"update THE_LOAI set MO_TA = MO_TA where MA_THE_LOAI = 1;\"" | head -5; echo
+
+echo "===== 9. SHUTDOWN ABORT rồi STARTUP (instance recovery tự động), mở lại PDB READ WRITE"
+sql "SHUTDOWN ABORT
+STARTUP
+ALTER PLUGGABLE DATABASE FREEPDB1 OPEN READ WRITE;
+ALTER PLUGGABLE DATABASE FREEPDB1 SAVE STATE;
+$TT
+SELECT NAME, OPEN_MODE FROM V\$PDBS;"

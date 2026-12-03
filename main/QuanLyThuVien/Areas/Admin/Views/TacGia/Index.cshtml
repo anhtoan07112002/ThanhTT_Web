@@ -1,0 +1,31 @@
+@model PagedList<TacGia>
+@{ ViewData["Title"] = "Tác giả"; }
+<h1 class="h3 mt-2 mb-3">Quản lý tác giả</h1>
+<partial name="_TimKiem" model='((string?)ViewBag.TuKhoa, "Thêm tác giả")' />
+<div class="card mb-4">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark"><tr><th>#</th><th>Tên tác giả</th><th>Năm sinh</th><th>Quốc tịch</th><th class="text-center">Số đầu sách</th><th class="text-end">Chức năng</th></tr></thead>
+            <tbody>
+                @foreach (var t in Model.Items)
+                {
+                    <tr>
+                        <td>@t.TacGiaId</td>
+                        <td class="fw-semibold">@t.TenTacGia</td>
+                        <td>@t.NamSinh</td>
+                        <td>@t.QuocTich</td>
+                        <td class="text-center">@t.Sachs.Count</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Edit" asp-route-id="@t.TacGiaId" class="btn btn-sm btn-warning"><i class="fas fa-pen"></i></a>
+                            <a asp-action="Delete" asp-route-id="@t.TacGiaId" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center">
+        <span class="small text-muted">Tổng: @Model.TotalItems</span>
+        <partial name="_PhanTrangLink" model="(Model.Page, Model.TotalPages)" />
+    </div>
+</div>

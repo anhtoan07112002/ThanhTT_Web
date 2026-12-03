@@ -1,0 +1,110 @@
+@model SachDanhSachVM
+@{
+    ViewData["Title"] = L["Kho sách"].Value;
+    var theLoais = (List<TheLoai>)ViewBag.TheLoais;
+}
+
+<h3 class="fw-bold mb-3"><i class="fas fa-book text-primary me-1"></i> @L["Kho sách"]</h3>
+
+<div class="row g-4">
+    <!-- Cột lọc -->
+    <aside class="col-lg-3">
+        <!-- Trên điện thoại: bộ lọc thu gọn, bấm nút để mở -->
+        <button class="btn btn-outline-primary w-100 d-lg-none mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#formLoc"
+                aria-expanded="false" aria-controls="formLoc">
+            <i class="fas fa-filter me-1"></i> @L["Bộ lọc"]
+        </button>
+        <form id="formLoc" class="card shadow-sm border-0 collapse d-lg-block" method="get" asp-action="Index">
+            <div class="card-body">
+                <label class="form-label fw-semibold" for="TuKhoa">@L["Từ khóa"]</label>
+                <div class="input-group mb-3">
+                    <input id="TuKhoa" name="TuKhoa" value="@Model.Loc.TuKhoa" class="form-control" placeholder="@L["Tên sách, mã, tác giả"]" />
+                    <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
+                </div>
+
+                <input type="hidden" id="TheLoaiId" name="TheLoaiId" value="@Model.Loc.TheLoaiId" />
+                <div class="fw-semibold mb-2">@L["Thể loại"]</div>
+                <div class="list-group list-group-flush mb-3 small" id="dsTheLoai">
+                    <a href="#" data-id="" class="list-group-item list-group-item-action filter-chip @(Model.Loc.TheLoaiId == null ? "active" : "")">@L["Tất cả"]</a>
+                    @foreach (var tl in theLoais)
+                    {
+                        <a href="#" data-id="@tl.TheLoaiId" class="list-group-item list-group-item-action filter-chip @(Model.Loc.TheLoaiId == tl.TheLoaiId ? "active" : "")">@tl.TenTheLoai</a>
+                    }
+                </div>
+
+                <label class="form-label fw-semibold" for="TacGiaId">@L["Tác giả"]</label>
+                <select id="TacGiaId" name="TacGiaId" class="form-select mb-3 o-loc" asp-items="ViewBag.TacGias">
+                    <option value="">@L["Tất cả"]</option>
+                </select>
+
+                <label class="form-label fw-semibold" for="SapXep">@L["Sắp xếp"]</label>
+                <select id="SapXep" name="SapXep" class="form-select mb-3 o-loc">
+                    <option value="moi" selected="@(Model.Loc.SapXep == "moi")">@L["Mới nhập"]</option>
+                    <option value="ten" selected="@(Model.Loc.SapXep == "ten")">@L["Tên A-Z"]</option>
+                    <option value="namxb" selected="@(Model.Loc.SapXep == "namxb")">@L["Năm xuất bản mới nhất"]</option>
+                    <option value="luotmuon" selected="@(Model.Loc.SapXep == "luotmuon")">@L["Mượn nhiều nhất"]</option>
+                </select>
+
+                <div class="form-check">
+                    <input class="form-check-input o-loc" type="checkbox" id="ConSach" name="ConSach" value="true" checked="@Model.Loc.ConSach" />
+                    <label class="form-check-label" for="ConSach">@L["Chỉ hiện sách còn"]</label>
+                </div>
+                <input type="hidden" id="Page" name="Page" value="@Model.KetQua.Page" />
+            </div>
+        </form>
+    </aside>
+
+    <!-- Vùng kết quả: được thay thế bằng AJAX -->
+    <section class="col-lg-9">
+        <div id="ketQuaSach">
+            <partial name="_DanhSachSach" model="Model" />
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        // Lọc / tìm kiếm / phân trang bằng AJAX: gửi form, nhận PartialView _DanhSachSach (HTML)
+        $(function () {
+            var $form = $('#formLoc');
+
+            function taiKetQua(veTrang1) {
+                if (veTrang1) $('#Page').val(1);
+                var duLieu = $form.serialize();
+                $('#ketQuaSach').addClass('dang-tai');
+                $.ajax({
+                    url: '@Url.Action("Index", "Sach")',
+                    type: 'GET',
+                    data: duLieu,
+                    dataType: 'html',
+                    success: function (html) {
+                        $('#ketQuaSach').html(html);
+                        // Cập nhật URL để có thể chia sẻ / F5 mà không mất bộ lọc
+                        history.replaceState(null, '', '?' + duLieu);
+                    },
+                    error: function () { thongBao('Không tải được dữ liệu.', false); },
+                    complete: function () { $('#ketQuaSach').removeClass('dang-tai'); }
+                });
+            }
+
+            $form.on('submit', function (e) { e.preventDefault(); taiKetQua(true); });
+            $('.o-loc').on('change', function () { taiKetQua(true); });
+
+            $('#dsTheLoai').on('click', 'a', function (e) {
+                e.preventDefault();
+                $('#dsTheLoai a').removeClass('active');
+                $(this).addClass('active');
+                $('#TheLoaiId').val($(this).data('id'));
+                taiKetQua(true);
+            });
+
+            $('#ketQuaSach').on('click', '.pagination a[data-page]', function (e) {
+                e.preventDefault();
+                if ($(this).parent().hasClass('disabled')) return;
+                $('#Page').val($(this).data('page'));
+                taiKetQua(false);
+                $('html, body').animate({ scrollTop: $('#ketQuaSach').offset().top - 80 }, 200);
+            });
+        });
+    </script>
+}

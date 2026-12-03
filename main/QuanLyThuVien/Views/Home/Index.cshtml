@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = L["Trang chủ"].Value;
+    var sachMoi = (List<Sach>)ViewBag.SachMoi;
+    var sachMuonNhieu = (List<Sach>)ViewBag.SachMuonNhieu;
+    var sachDaXem = (List<Sach>)ViewBag.SachDaXem;
+}
+
+<section class="hero p-4 p-md-5 mb-4 shadow">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-6 fw-bold">@L["Chào mừng đến Thư viện Sách Việt"]</h1>
+            <p class="lead mb-4">@L["Tra cứu hàng trăm đầu sách, đăng ký mượn trực tuyến và theo dõi lịch sử mượn trả mọi lúc."]</p>
+            <form asp-controller="Sach" asp-action="Index" method="get" class="d-flex gap-2">
+                <input name="TuKhoa" class="form-control form-control-lg" placeholder="@L["Nhập tên sách hoặc tác giả..."]" />
+                <button class="btn btn-warning btn-lg px-4" type="submit"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="row text-center g-3">
+                <div class="col-4"><div class="fs-2 fw-bold">@ViewBag.TongDauSach</div><div class="small">@L["Đầu sách"]</div></div>
+                <div class="col-4"><div class="fs-2 fw-bold">@ViewBag.TongTheLoai</div><div class="small">@L["Thể loại"]</div></div>
+                <div class="col-4"><div class="fs-2 fw-bold">@ViewBag.TongDocGia</div><div class="small">@L["Độc giả"]</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (sachDaXem.Any())
+{
+    <section class="mb-4">
+        <h5 class="fw-bold mb-3"><i class="fas fa-eye text-primary me-1"></i> @L["Sách bạn đã xem gần đây"]</h5>
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var s in sachDaXem)
+            {
+                <a class="btn btn-outline-secondary btn-sm" asp-controller="Sach" asp-action="ChiTiet" asp-route-id="@s.SachId">@s.TenSach</a>
+            }
+        </div>
+    </section>
+}
+
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0"><i class="fas fa-star text-warning me-1"></i> @L["Sách mới nhập"]</h4>
+        <a asp-controller="Sach" asp-action="Index" class="btn btn-sm btn-outline-primary">@L["Xem tất cả"] <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        @foreach (var s in sachMoi)
+        {
+            <div class="col"><partial name="_TheSach" model="s" /></div>
+        }
+    </div>
+</section>
+
+<section class="mb-4">
+    <h4 class="fw-bold mb-3"><i class="fas fa-fire text-danger me-1"></i> @L["Được mượn nhiều"]</h4>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        @foreach (var s in sachMuonNhieu)
+        {
+            <div class="col"><partial name="_TheSach" model="s" /></div>
+        }
+    </div>
+</section>

@@ -1,0 +1,34 @@
+PASS | TC: Khách chưa đăng nhập vào trang quản trị bị chuyển tới đăng nhập
+PASS | TC: Đăng nhập sai mật khẩu -> ở lại trang (200)
+PASS | TC: Độc giả đăng nhập đúng -> về trang chủ
+PASS | TC: Độc giả truy cập trang quản trị bị từ chối (302 -> TuChoiTruyCap)
+PASS | TC: AJAX thêm sách 1 vào giỏ
+PASS | TC: AJAX thêm sách 2 vào giỏ
+PASS | TC: Cập nhật số lượng vượt 3 bản/đầu sách bị từ chối
+PASS | TC: POST AJAX không có token chống CSRF bị chặn (400)
+PASS | TC: Gửi phiếu đăng ký mượn -> chuyển tới chi tiết phiếu
+PASS | TC: Giỏ mượn được xóa sau khi gửi phiếu
+PASS | TC: API GET /api/phieumuon/cua-toi trả phiếu vừa tạo (ChoDuyet)
+PASS | TC: Thủ thư đăng nhập -> vào khu quản trị
+PASS | TC: Duyệt phiếu -> tồn kho sách 1 giảm 1 (5 -> 4)
+PASS | TC: Phiếu chuyển sang DangMuon, có hạn trả
+PASS | TC: Duyệt lại phiếu đã duyệt bị từ chối (400)
+PASS | TC: API trả sách đúng hạn -> DaTra, tiền phạt 0
+PASS | TC: Trả sách -> tồn kho sách 1 khôi phục (5)
+PASS | TC: Độc giả có phiếu quá hạn không đăng ký mượn được
+PASS | TC: Vượt quá 5 cuốn đang giữ bị từ chối
+PASS | TC: Độc giả gọi POST /api/sach bị cấm (403)
+PASS | TC: Chưa đăng nhập gọi POST /api/sach -> 401
+PASS | TC: Thủ thư POST /api/sach hợp lệ -> 201 Created
+PASS | TC: POST /api/sach dữ liệu sai annotation -> 400 kèm lỗi
+PASS | TC: PUT /api/sach/{id} -> 204
+PASS | TC: DELETE /api/sach/{id} sách chưa có lịch sử -> 204
+PASS | TC: DELETE sách đã có lịch sử mượn -> 409 Conflict
+PASS | TC: Thủ thư không vào được Quản lý người dùng (chỉ Admin)
+PASS | TC: Admin vào được Quản lý người dùng
+PASS | TC: AJAX lọc sách trả PartialView (không có <html>)
+PASS | TC: AJAX tìm 'harry' trả 2 kết quả
+PASS | TC: Cookie ngôn ngữ en-US hiển thị giao diện tiếng Anh
+PASS | TC: Có HTTP header bảo mật
+PASS | TC: Sai mật khẩu 5 lần -> tài khoản bị khóa tạm 5 phút
+------ Tổng: 33 PASS, 0 FAIL

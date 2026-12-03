@@ -1,0 +1,61 @@
+erDiagram
+  TheLoai ||--o{ Sach : "phân loại"
+  TacGia ||--o{ Sach : "viết"
+  NhaXuatBan ||--o{ Sach : "xuất bản"
+  NguoiDung ||--o{ PhieuMuon : "độc giả lập"
+  NguoiDung |o--o{ PhieuMuon : "thủ thư xử lý"
+  PhieuMuon ||--|{ ChiTietPhieuMuon : "gồm"
+  Sach ||--o{ ChiTietPhieuMuon : "được mượn"
+  TheLoai { int TheLoaiId PK
+    nvarchar TenTheLoai UK
+    nvarchar MoTa }
+  TacGia { int TacGiaId PK
+    nvarchar TenTacGia
+    int NamSinh
+    nvarchar QuocTich
+    nvarchar TieuSu }
+  NhaXuatBan { int NhaXuatBanId PK
+    nvarchar TenNhaXuatBan
+    nvarchar DiaChi
+    varchar DienThoai
+    varchar Email }
+  Sach { int SachId PK
+    varchar MaSach UK
+    nvarchar TenSach
+    int TheLoaiId FK
+    int TacGiaId FK
+    int NhaXuatBanId FK
+    int NamXuatBan
+    int SoTrang
+    decimal GiaBia
+    int SoLuong
+    int SoLuongCon
+    nvarchar AnhBia
+    nvarchar MoTa
+    datetime NgayNhap }
+  NguoiDung { int NguoiDungId PK
+    varchar TenDangNhap UK
+    nvarchar MatKhauHash
+    nvarchar HoTen
+    varchar Email UK
+    varchar DienThoai
+    nvarchar DiaChi
+    int VaiTro
+    bit KichHoat
+    datetime NgayTao
+    int SoLanDangNhapSai
+    datetime KhoaDen }
+  PhieuMuon { int PhieuMuonId PK
+    varchar MaPhieu UK
+    int DocGiaId FK
+    int ThuThuId FK
+    datetime NgayDangKy
+    datetime NgayMuon
+    datetime HanTra
+    datetime NgayTra
+    int TrangThai
+    decimal TienPhat
+    nvarchar GhiChu }
+  ChiTietPhieuMuon { int PhieuMuonId PK,FK
+    int SachId PK,FK
+    int SoLuong }

@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:"Comic Sans MS","Segoe Print",sans-serif;background:#fff;margin:0;padding:20px;color:#333}
+.wf{width:900px;border:2px solid #333;margin-bottom:30px;background:#fafafa}
+.ttl{font:bold 16px sans-serif;margin:0 0 6px}
+.bar{border-bottom:2px solid #333;padding:10px;display:flex;gap:12px;align-items:center;background:#e9e9e9}
+.box{border:2px dashed #777;padding:8px;text-align:center;background:#fff}
+.x{position:relative;background:#fff;border:2px solid #777}
+.x:before,.x:after{content:"";position:absolute;left:0;top:50%;width:100%;border-top:1px solid #aaa}
+.x:before{transform:rotate(53deg)}.x:after{transform:rotate(-53deg)}
+.row{display:flex;gap:12px;padding:12px}.col{display:flex;flex-direction:column;gap:8px}
+.line{height:10px;background:#ccc;border-radius:4px}
+.btn{border:2px solid #333;border-radius:6px;padding:4px 10px;background:#fff;font-size:13px}
+.side{width:180px;background:#ddd;border-right:2px solid #333;padding:10px;display:flex;flex-direction:column;gap:8px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #777;padding:5px;font-size:12px;background:#fff}
+#w1,#w2,#w3,#w4{display:inline-block}
+small{font-size:11px;color:#666}
+</style></head><body>
+<div id="w1"><p class="ttl">W1 – Kho sách (giao diện độc giả)</p><div class="wf">
+ <div class="bar"><b>LOGO Thư viện</b><span>Trang chủ</span><span>Kho sách</span><span>Thể loại ▾</span><span>Nội quy</span><div class="box" style="flex:1">Ô tìm nhanh (gợi ý AJAX)</div><span>🧺 Giỏ (n)</span><span>🌐 VI/EN</span><span class="btn">Đăng nhập</span></div>
+ <div class="row">
+  <div class="col" style="width:200px"><div class="box">Từ khóa [____] 🔍</div><div class="box" style="height:150px">Danh sách thể loại<br><small>(bấm → lọc AJAX)</small></div><div class="box">Tác giả ▾</div><div class="box">Sắp xếp ▾</div><div class="box">☐ Chỉ sách còn</div></div>
+  <div class="col" style="flex:1"><small>Tìm thấy N đầu sách · Trang x/y</small>
+   <div class="row" style="padding:0">
+    <div class="col" style="flex:1"><div class="x" style="height:120px"></div><div class="line"></div><div class="line" style="width:60%"></div><span class="btn" style="align-self:end">🛒+</span></div>
+    <div class="col" style="flex:1"><div class="x" style="height:120px"></div><div class="line"></div><div class="line" style="width:60%"></div><span class="btn" style="align-self:end">🛒+</span></div>
+    <div class="col" style="flex:1"><div class="x" style="height:120px"></div><div class="line"></div><div class="line" style="width:60%"></div><span class="btn" style="align-self:end">🛒+</span></div>
+    <div class="col" style="flex:1"><div class="x" style="height:120px"></div><div class="line"></div><div class="line" style="width:60%"></div><span class="btn" style="align-self:end">🛒+</span></div>
+   </div>
+   <div style="text-align:center"><span class="btn">«</span> <span class="btn">1</span> <span class="btn">2</span> <span class="btn">3</span> <span class="btn">»</span> <small>(phân trang AJAX)</small></div>
+  </div></div>
+ <div class="bar" style="border-top:2px solid #333;border-bottom:0">Footer: thông tin thư viện · giờ mở cửa · liên kết · lần truy cập trước (cookie)</div>
+</div></div>
+
+<div id="w2"><p class="ttl">W2 – Chi tiết sách &amp; Giỏ mượn</p><div class="wf">
+ <div class="bar"><b>LOGO</b><span>Menu…</span><div style="flex:1"></div><span>🧺 Giỏ (2)</span><span>👤 Độc giả ▾</span></div>
+ <div class="row"><small>Trang chủ / Thể loại / Tên sách</small></div>
+ <div class="row"><div class="x" style="width:200px;height:260px"></div>
+  <div class="col" style="flex:1"><h3 style="margin:0">Tên sách</h3><small>Tác giả: …</small>
+   <table><tr><th>Mã sách</th><td>S0001</td></tr><tr><th>Thể loại</th><td>…</td></tr><tr><th>NXB / Năm</th><td>…</td></tr><tr><th>Tình trạng</th><td>Còn x/y bản</td></tr></table>
+   <div class="line"></div><div class="line" style="width:80%"></div>
+   <div><span class="btn">🛒 Thêm vào giỏ mượn</span> <span class="btn">Xem giỏ</span></div></div>
+  <div class="col" style="width:260px;border-left:2px dashed #777;padding-left:12px"><b>Giỏ mượn</b>
+   <table><tr><th>Sách</th><th>SL</th><th></th></tr><tr><td>Sách A</td><td>[1]</td><td>🗑</td></tr><tr><td>Sách B</td><td>[1]</td><td>🗑</td></tr></table>
+   <small>Tổng: 2/5 cuốn · hạn 14 ngày</small><div class="box" style="height:40px">Ghi chú…</div><span class="btn">Gửi phiếu đăng ký mượn</span></div>
+ </div></div></div>
+
+<div id="w3"><p class="ttl">W3 – Khu quản trị (template SB Admin)</p><div class="wf">
+ <div class="bar" style="background:#333;color:#fff"><b>Quản trị thư viện</b><span>☰</span><div style="flex:1"></div><div class="box" style="color:#333">Tìm sách… 🔍</div><span>👤 Thủ thư ▾</span></div>
+ <div style="display:flex"><div class="side"><small>TỔNG QUAN</small><span>Dashboard</span><small>MƯỢN TRẢ</small><span>Phiếu mượn (n)</span><small>DANH MỤC</small><span>Sách</span><span>Thể loại</span><span>Tác giả</span><span>NXB</span><span>Người dùng 🔒Admin</span></div>
+  <div class="col" style="flex:1;padding:12px"><h3 style="margin:0">Quản lý phiếu mượn</h3>
+   <div class="row" style="padding:0"><div class="box" style="flex:1">Từ khóa</div><div class="box">Trạng thái ▾</div><div class="box">☐ Quá hạn</div><span class="btn">Lọc</span></div>
+   <table><tr><th>Mã phiếu</th><th>Độc giả</th><th>Ngày ĐK</th><th>Hạn trả</th><th>Trạng thái</th><th>Chức năng</th></tr>
+    <tr><td>PM…</td><td>…</td><td>…</td><td>…</td><td>[Chờ duyệt]</td><td><span class="btn">Duyệt</span> <span class="btn">Từ chối</span></td></tr>
+    <tr><td>PM…</td><td>…</td><td>…</td><td>…</td><td>[Đang mượn][Quá hạn]</td><td><span class="btn">Ghi nhận trả</span></td></tr>
+    <tr><td>PM…</td><td>…</td><td>…</td><td>…</td><td>[Đã trả]</td><td><span class="btn">Xem</span></td></tr></table>
+   <div style="text-align:center"><span class="btn">«</span> <span class="btn">1</span> <span class="btn">2</span> <span class="btn">»</span></div>
+  </div></div></div></div>
+
+<div id="w4"><p class="ttl">W4 – Giao diện điện thoại (responsive)</p><div style="display:flex;gap:30px">
+ <div class="wf" style="width:260px"><div class="bar"><b>LOGO</b><div style="flex:1"></div><span class="btn">☰</span></div>
+  <div class="col" style="padding:10px"><span class="btn" style="text-align:center">⏷ Bộ lọc</span><small>Tìm thấy N đầu sách</small>
+  <div class="row" style="padding:0"><div class="x" style="flex:1;height:110px"></div><div class="x" style="flex:1;height:110px"></div></div>
+  <div class="row" style="padding:0"><div class="x" style="flex:1;height:110px"></div><div class="x" style="flex:1;height:110px"></div></div></div></div>
+ <div class="wf" style="width:260px"><div class="bar"><b>LOGO</b><div style="flex:1"></div><span class="btn">✕</span></div>
+  <div class="col" style="padding:10px"><span>Trang chủ</span><span>Kho sách</span><span>Thể loại ▾</span><span>Nội quy</span><div class="box">Tìm nhanh…</div><span>🧺 Giỏ mượn</span><span>🌐 VI/EN</span><span>👤 Tài khoản ▾</span><small>(menu thu gọn – navbar-toggler)</small></div></div>
+</div></div>
+</body></html>
